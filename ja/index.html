@@ -617,12 +617,15 @@ body{
 html{scroll-behavior:smooth}
 a{text-underline-offset:3px}
 .hero h1{
-  font-size:clamp(2.05rem,7.4vw,3.85rem);
-  line-height:1.16;letter-spacing:.005em;font-weight:500;max-width:17ch;
+  font-size:clamp(1.9rem,4.6vw,3rem);
+  line-height:1.24;letter-spacing:.005em;font-weight:500;
+  max-width:none;text-wrap:balance;
 }
-@media (min-width:940px){.hero h1{max-width:15ch}}
+.section-head{max-width:36rem}
+.section-lead{max-width:42rem}
+.hero-lead{max-width:34rem}
 .section-head h2,.prearrival-head h2,.request-aside h2,.final h2,.success h3,.form-head h2{
-  line-height:1.24;letter-spacing:.01em;font-weight:500;
+  line-height:1.28;letter-spacing:.01em;font-weight:500;text-wrap:balance;
 }
 .hero h1 em,.section-head h2 em,.prearrival-head h2 em,.request-aside h2 em,.final h2 em{
   font-style:normal;color:var(--accent);
@@ -630,8 +633,8 @@ a{text-underline-offset:3px}
 .section-dark h2 em,.final h2 em{color:#FF8A6B}
 .eyebrow{letter-spacing:.09em;text-transform:none;font-size:11.5px}
 .hero-lead,.section-lead,.step p,.prearrival-item p,.faq-answer,.plan li,.trust-step .t,.support-list span{line-height:1.78}
-.hero-lead{max-width:40ch}
-.section-lead{max-width:48ch}
+.hero-lead{max-width:34rem}
+.section-lead{max-width:42rem}
 .faq-item summary{line-height:1.55;font-size:15.5px}
 .faq-answer{padding-right:8px}
 .faq-answer b,.hero-lead strong,.beta-banner strong,.prearrival-item p strong{font-weight:600}
@@ -700,7 +703,6 @@ td,th{line-height:1.6}
         <li><a href="#coverage">対象</a></li>
         <li><a href="#pricing">料金</a></li>
         <li><a href="#faq">よくある質問</a></li>
-        <li><a class="lang-nav" href="../" hreflang="en" lang="en">English</a></li>
       </ul>
     </nav>
     <div class="header-actions">
