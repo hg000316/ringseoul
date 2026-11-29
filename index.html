@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RingSeoul — Korean phone booking, done for you</title>
-<meta name="description" content="No Korean phone number? RingSeoul calls local restaurants, hair salons, nail studios and clinics in Korea — in natural Korean — and books in your name. Book before you land: $6 per confirmed booking, nothing if it doesn't happen.">
+<meta name="description" content="No Korean phone number? RingSeoul calls local restaurants, hair salons, nail studios and clinics in Korea — in natural Korean — and books in your name. Book before you land: the first 5 confirmed bookings in the beta are free, then $6 each — nothing if it doesn't happen.">
 <meta name="theme-color" content="#F7F3EA">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RingSeoul — Korean phone booking, done for you">
-<meta property="og:description" content="A 24/7 AI booking agent that phones local Korean shops in natural Korean and books in your name. $6 per confirmed booking, no deposit.">
+<meta property="og:description" content="A 24/7 AI booking agent that phones local Korean shops in natural Korean and books in your name. $6 per confirmed booking, and the first 5 during the beta are free — no deposit.">
 <meta property="og:site_name" content="RingSeoul">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230B0F10'/><circle cx='16' cy='16' r='4' fill='%23FF4A21'/><path d='M22.5 9.5a9 9 0 0 1 0 13M9.5 22.5a9 9 0 0 1 0-13' stroke='%23FF4A21' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,6 +161,19 @@ section[id]{scroll-margin-top:80px}
 @media (min-width:940px){.hero h1{max-width:13ch}}
 .hero-lead{margin-top:22px;font-size:clamp(15.5px,1.7vw,17.5px);line-height:1.62;color:var(--ink-soft);max-width:46ch}
 .hero-lead strong{font-weight:600;color:var(--ink)}
+.beta-tag{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;background:var(--jade);color:#fff;
+}
+.beta-banner{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  max-width:48ch;margin-top:20px;padding:12px 15px;border-radius:14px;
+  background:rgba(15,107,85,.08);border:1px solid rgba(15,107,85,.26);
+  font-size:14px;line-height:1.5;color:var(--ink-soft);
+}
+.beta-banner strong{font-weight:600;color:var(--ink)}
+.beta-banner .free{font-weight:700;color:var(--jade)}
 .price-pill{
   display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 12px;
   margin-top:24px;padding:9px 15px;border-radius:999px;
@@ -311,7 +324,17 @@ section[id]{scroll-margin-top:80px}
 /* ============================================================
    Pricing
    ============================================================ */
-.plans{display:grid;gap:18px;margin-top:clamp(30px,4.5vw,48px)}
+.beta-callout{
+  display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 16px;
+  margin-top:clamp(24px,3.4vw,32px);padding:clamp(16px,2.2vw,20px) clamp(18px,2.4vw,22px);
+  border-radius:18px;background:rgba(15,107,85,.07);border:1px solid rgba(15,107,85,.24);
+}
+.beta-callout > div{flex:1 1 260px;min-width:0}
+.beta-callout > div > b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.beta-callout b{font-weight:600;color:var(--ink)}
+.beta-callout p{margin-top:6px;font-size:13.8px;line-height:1.58;color:var(--ink-soft)}
+.beta-callout .beta-tag{margin-top:2px}
+.plans{display:grid;gap:18px;margin-top:clamp(20px,3vw,30px)}
 @media (min-width:820px){.plans{grid-template-columns:1fr 1fr;gap:20px;max-width:860px}}
 .plan{
   position:relative;display:flex;flex-direction:column;
@@ -359,7 +382,23 @@ tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
 /* ============================================================
    Form
    ============================================================ */
-.request-grid{display:grid;gap:32px;margin-top:clamp(28px,4vw,44px)}
+.trust-strip{
+  display:grid;gap:14px;padding:clamp(18px,2.4vw,24px);
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);
+}
+@media (min-width:820px){.trust-strip{grid-template-columns:repeat(3,1fr);gap:14px 26px}}
+.trust-step{display:grid;grid-template-columns:auto 1fr;gap:3px 11px;align-items:start}
+.trust-num{
+  grid-row:span 2;width:26px;height:26px;border-radius:50%;
+  background:rgba(15,107,85,.11);color:var(--jade);
+  display:grid;place-items:center;font-size:12.5px;font-weight:700;
+}
+.trust-step > b{font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.trust-step .t{font-size:13px;line-height:1.5;color:var(--muted)}
+.trust-step .t b{font-weight:600;color:var(--jade)}
+.trust-note{grid-column:1/-1;border-top:1px solid var(--line-soft);padding-top:13px;font-size:13px;color:var(--muted)}
+.trust-note b{color:var(--jade);font-weight:600}
+.request-grid{display:grid;gap:32px;margin-top:clamp(24px,3.4vw,34px)}
 @media (min-width:940px){
   .request-grid{grid-template-columns:.82fr 1.18fr;gap:48px;align-items:start}
 }
@@ -581,14 +620,20 @@ html.js .reveal.d3{transition-delay:.21s}
           nail studios and clinics in Korea — <strong>in natural Korean, in your name</strong>.
           No Korean phone number, no Naver verification, no Korean friend to persuade.
         </p>
+        <p class="beta-banner">
+          <span class="beta-tag">Beta launch</span>
+          <span><strong>The first 5 confirmed bookings are $0 (free).</strong> After that $6 per booking — and <span class="free">$0 if we can't book.</span></span>
+        </p>
         <p class="hero-prearrival">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
           <span><strong>Book before you land.</strong> Line up a table, a haircut or a clinic visit weeks ahead — no +82 number, no time-zone stress.</span>
         </p>
         <div class="price-pill">
-          <span>$6 per confirmed booking</span>
+          <span>First 5 bookings: $0</span>
           <span class="sep" aria-hidden="true"></span>
-          <span>Pay only when it works</span>
+          <span>Then $6, only when it works</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>$0 if we can't book</span>
           <span class="sep" aria-hidden="true"></span>
           <span>No deposit</span>
         </div>
@@ -617,7 +662,7 @@ html.js .reveal.d3{transition-delay:.21s}
 
       <div class="call-wrap reveal d1">
         <p class="call-label">Sample call · our agent to a Yeonnam-dong restaurant</p>
-        <div class="call-card" role="img" aria-label="Sample phone call: an AI agent calls a Yeonnam-dong restaurant in Korean and books a table for two at 8pm, confirmed for $6.">
+        <div class="call-card" role="img" aria-label="Sample phone call: an AI agent calls a Yeonnam-dong restaurant in Korean and books a table for two at 8pm, confirmed — free during the beta.">
           <div class="call-top">
             <span class="call-live"><span class="dot-pulse" aria-hidden="true"></span>On call · 00:41</span>
             <span class="call-shop">Outgoing · 070-••••-2184<br>Yeonnam-dong, Seoul</span>
@@ -652,7 +697,7 @@ html.js .reveal.d3{transition-delay:.21s}
               <b>Booking confirmed</b>
               <span>8:00 PM · 2 guests · emailed in English</span>
             </div>
-            <div class="call-price"><b>$6</b>charged once</div>
+            <div class="call-price"><b>$0</b>beta · first 5 free</div>
           </div>
         </div>
       </div>
@@ -774,8 +819,8 @@ html.js .reveal.d3{transition-delay:.21s}
         <article class="step reveal d2">
           <span class="step-index">03</span>
           <h3>You get the confirmation</h3>
-          <p>We email the confirmed time, the address and what to say when you arrive — in English. The $6 is charged only after the shop says yes.</p>
-          <p class="step-meta">Usually the same day</p>
+          <p>We email the confirmed time, the address and what to say when you arrive — in English. The $6 is charged only after the shop says yes — and the first 5 bookings during the beta are free.</p>
+          <p class="step-meta">Usually within 24 hours</p>
         </article>
       </div>
     </div>
@@ -880,7 +925,21 @@ html.js .reveal.d3{transition-delay:.21s}
         <p class="section-lead">
           A human concierge bills from the first minute, after a large upfront deposit.
           We charge a flat $6 — once, and only after the shop confirms your table.
+          For the first 5 confirmed bookings during the beta, we don't charge at all.
         </p>
+      </div>
+
+      <div class="beta-callout reveal">
+        <span class="beta-tag">Beta launch</span>
+        <div>
+          <b>The first 5 confirmed bookings are $0 (free).</b>
+          <p>
+            No coupon and no card needed — we simply waive the fee for the first five bookings we confirm,
+            so you can try a real call. From the sixth booking, the prices below apply:
+            Single Call <b>$6</b>, Seoul Trip Pass <b>$15</b>. Whatever you pick,
+            <b>$0 if we can't book</b> — a failed call or a shop that can't be reached costs you nothing.
+          </p>
+        </div>
       </div>
 
       <div class="plans">
@@ -931,7 +990,7 @@ html.js .reveal.d3{transition-delay:.21s}
             <tbody>
               <tr>
                 <th scope="row">Price</th>
-                <td class="us">$6 per booking</td>
+                <td class="us">$6 per booking (first 5 free)</td>
                 <td>₩1,250–2,000 per minute<br>(≈ $0.90–1.45)</td>
               </tr>
               <tr>
@@ -956,7 +1015,7 @@ html.js .reveal.d3{transition-delay:.21s}
               </tr>
               <tr>
                 <th scope="row">Speed</th>
-                <td class="us">Usually the same day</td>
+                <td class="us">Usually within 24 hours</td>
                 <td>Wait for an agent to be free</td>
               </tr>
               <tr>
@@ -977,6 +1036,26 @@ html.js .reveal.d3{transition-delay:.21s}
 
   <!-- ============================ REQUEST ============================ -->
   <section class="section" id="request">
+    <div class="wrap">
+      <div class="trust-strip reveal" aria-label="How a request becomes a confirmed booking">
+        <div class="trust-step">
+          <span class="trust-num" aria-hidden="true">1</span>
+          <b>You send the request</b>
+          <span class="t">Two minutes: the place, your times, the name to book under. Nothing is charged.</span>
+        </div>
+        <div class="trust-step">
+          <span class="trust-num" aria-hidden="true">2</span>
+          <b>A Korean call to the shop</b>
+          <span class="t">Our AI agent dials from a Korean (070) line, in Korean, during the shop's business hours in Korea.</span>
+        </div>
+        <div class="trust-step">
+          <span class="trust-num" aria-hidden="true">3</span>
+          <b>You hear back — usually within 24 hours</b>
+          <span class="t">The confirmed time in English, or exactly what the shop said. <b>$0 if we can't book.</b></span>
+        </div>
+        <p class="trust-note"><b>Beta:</b> the first 5 confirmed bookings are free — nothing to pay, even when the call works.</p>
+      </div>
+    </div>
     <div class="wrap request-grid">
       <aside class="request-aside">
         <span class="eyebrow">Early access beta</span>
@@ -1002,7 +1081,7 @@ html.js .reveal.d3{transition-delay:.21s}
         </ul>
         <div class="aside-price">
           <b>Nothing due now</b>
-          You'll get a payment link by email after a booking is confirmed.
+          The first 5 confirmed bookings are free. After that, a $6 payment link arrives by email — only once a booking is confirmed.
         </div>
       </aside>
 
@@ -1107,8 +1186,9 @@ html.js .reveal.d3{transition-delay:.21s}
             </button>
             <p class="form-error" id="form-error" role="alert" hidden></p>
             <p class="form-disclaimer">
-              <b>Nothing is charged now.</b> You pay $6 only if the shop confirms —
-              and you'll get the payment link by email. We use your email only for this request.
+              <b>Nothing is charged now.</b> The first 5 confirmed bookings during the beta are free;
+              after that you pay $6 only if the shop confirms, by an email payment link.
+              Either way, $0 if we can't book. We use your email only for this request.
             </p>
           </div>
           <noscript><p class="form-disclaimer" style="margin-top:10px">This form needs JavaScript to submit. Please enable it and try again.</p></noscript>
@@ -1137,8 +1217,9 @@ html.js .reveal.d3{transition-delay:.21s}
           </div>
 
           <p class="success-note">
-            Nothing has been charged. If the shop confirms, you'll get a payment link for $6 by email —
-            if it doesn't, you owe nothing and we'll suggest another time or place.
+            Nothing has been charged. If the shop confirms, you'll hear back by email — usually within 24 hours —
+            free if you're one of the first 5 confirmed bookings, otherwise with a $6 payment link.
+            If it doesn't confirm, you owe nothing and we'll suggest another time or place.
           </p>
           <button type="button" class="btn btn-ghost btn-block" id="again">Make another request</button>
         </div>
@@ -1155,6 +1236,21 @@ html.js .reveal.d3{transition-delay:.21s}
       </div>
 
       <div class="faq reveal">
+        <details class="faq-item" open>
+          <summary>
+            Is it really free for the first five bookings?
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            Yes. During the beta, the first 5 bookings we confirm are <b>$0</b> — no card, no coupon,
+            nothing to claim. From the sixth confirmed booking the price is $6 for a Single Call or $15 for a
+            Seoul Trip Pass, charged only after the shop says yes. And if we can't confirm a booking, it's $0
+            whether or not the free ones are gone.
+          </div>
+        </details>
+
         <details class="faq-item">
           <summary>
             Can I book before I arrive in Korea?
@@ -1232,7 +1328,8 @@ html.js .reveal.d3{transition-delay:.21s}
             </span>
           </summary>
           <div class="faq-answer">
-            Most requests are called in the same day, within shop opening hours. Booking for tonight?
+            Most requests are called in during Korean business hours and answered within 24 hours —
+            usually the same day, whichever time zone you're in. Booking for tonight?
             Send it early — small places fill up, and many close between lunch and dinner.
           </div>
         </details>
@@ -1264,7 +1361,7 @@ html.js .reveal.d3{transition-delay:.21s}
         Request a booking
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </a>
-      <p class="final-note">$6 only when the shop confirms · nothing to pay today</p>
+      <p class="final-note">First 5 confirmed bookings free · then $6 only when the shop confirms</p>
     </div>
   </section>
 
@@ -1297,7 +1394,7 @@ html.js .reveal.d3{transition-delay:.21s}
     <div class="footer-legal">
       <p class="copy">© 2026 RingSeoul · Early access beta, Seoul.</p>
       <p>Questions or a change to an existing request? Send it through the <a href="#request">request form</a> with your request ID (RS-…) in the notes.</p>
-      <p>Prices shown in USD. Charged only after a shop confirms a booking. During the beta, payment is arranged by email after confirmation.</p>
+      <p>Prices shown in USD. The first 5 confirmed bookings during the beta are free; after that, payment is arranged by email and charged only after a shop confirms a booking.</p>
       <p>RingSeoul is an independent service and is not affiliated with Naver, Kakao, CatchTable or any venue listed on this page.</p>
     </div>
   </div>
@@ -1307,7 +1404,7 @@ html.js .reveal.d3{transition-delay:.21s}
   <a href="#request">
     <span>
       <b>Request a booking</b>
-      <small>$6 only when it's confirmed</small>
+      <small>First 5 bookings free · $0 if we can't book</small>
     </span>
     <span class="arrow" aria-hidden="true">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
