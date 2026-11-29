@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RingSeoul — 韓国の電話予約を、日本語で申し込む（到着前に）</title>
+<meta name="description" content="韓国語の電話予約を代行します。韓国到着前にレストラン・美容室・ネイル・クリニックの予約を、韓国の番号から韓国語で電話して取ります。ベータ期間中は予約確定の最初の5件が無料、以降1件$6、予約できなければ$0。">
+<meta name="theme-color" content="#F7F3EA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RingSeoul — 韓国到着前に、電話で予約しておく">
+<meta property="og:description" content="韓国語が話せなくても大丈夫。韓国のお店に韓国語で電話して、お客様の名前で予約を取ります。最初の5件は無料、以降は確定したときだけ$6。">
+<meta property="og:site_name" content="RingSeoul">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://hg000316.github.io/ringseoul/ja/">
+<link rel="canonical" href="https://hg000316.github.io/ringseoul/ja/">
+<link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/">
+<link rel="alternate" hreflang="en" href="https://hg000316.github.io/ringseoul/">
+<link rel="alternate" hreflang="x-default" href="https://hg000316.github.io/ringseoul/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230B0F10'/><circle cx='16' cy='16' r='4' fill='%23FF4A21'/><path d='M22.5 9.5a9 9 0 0 1 0 13M9.5 22.5a9 9 0 0 1 0-13' stroke='%23FF4A21' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root{
+  --ink:#0B0F10;
+  --ink-soft:#242A2C;
+  --muted:#5F676B;
+  --cream:#F7F3EA;
+  --paper:#FFFFFF;
+  --line:rgba(11,15,16,.11);
+  --line-soft:rgba(11,15,16,.07);
+  --accent:#FF4A21;
+  --accent-soft:rgba(255,74,33,.10);
+  --jade:#0F6B55;
+  --jade-bright:#38D39F;
+  --radius:20px;
+  --max:1120px;
+  --display:"Instrument Serif",Iowan Old Style,Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --shadow-sm:0 1px 2px rgba(11,15,16,.04);
+  --shadow-md:0 24px 60px -40px rgba(11,15,16,.45);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit}
+::selection{background:rgba(255,74,33,.22)}
+
+.wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+.section{padding-block:clamp(56px,8.5vw,104px)}
+section[id]{scroll-margin-top:80px}
+.section-tight{padding-block:clamp(44px,6vw,72px)}
+.section-white{background:var(--paper)}
+.section-dark{background:var(--ink);color:#F3EFE6}
+
+/* ============================================================
+   Type helpers
+   ============================================================ */
+.display{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-height:1.02}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.section-dark .eyebrow{color:rgba(243,239,230,.62)}
+.section-head{max-width:52ch}
+.section-head h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.03;letter-spacing:-.02em;margin:14px 0 0}
+.section-head h2 em{font-style:italic}
+.section-lead{margin-top:16px;font-size:clamp(15px,1.5vw,16.5px);color:var(--muted);max-width:56ch}
+.section-dark .section-lead{color:rgba(243,239,230,.7)}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:0 24px;border-radius:999px;border:1px solid transparent;
+  font-size:15.5px;font-weight:600;text-decoration:none;cursor:pointer;
+  transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
+  white-space:nowrap;
+}
+.btn svg{flex:none;transition:transform .18s ease}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 12px 26px -16px rgba(11,15,16,.85)}
+.btn-primary:hover{background:var(--accent);color:#0B0F10;transform:translateY(-1px)}
+.btn-primary:hover svg{transform:translateX(3px)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:rgba(11,15,16,.18)}
+.btn-ghost:hover{background:rgba(11,15,16,.05);transform:translateY(-1px)}
+.btn-light{background:#F3EFE6;color:var(--ink)}
+.btn-light:hover{background:var(--accent);transform:translateY(-1px)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.55;cursor:progress}
+.btn-spinner{display:none;flex:none;width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:btnspin .7s linear infinite}
+.btn[aria-busy="true"] .btn-spinner{display:block}
+.btn[aria-busy="true"] .btn-arrow{display:none}
+@keyframes btnspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.btn-spinner{animation-duration:1.6s}}
+.btn-sm{min-height:44px;padding:0 18px;font-size:14.5px}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,243,234,.8);
+ -webkit-backdrop-filter:saturate(140%) blur(14px);
+  backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s ease,background-color .2s ease;
+}
+.site-header.is-scrolled{border-bottom-color:var(--line-soft);background:rgba(247,243,234,.94)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:18.5px;font-weight:600;letter-spacing:-.025em}
+.brand-mark{
+  width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--accent);
+  display:grid;place-items:center;flex:none;
+}
+.brand-mark svg{width:19px;height:19px}
+.nav{display:none}
+@media (min-width:900px){
+  .nav{display:block}
+  .nav ul{display:flex;align-items:center;gap:30px}
+  .nav a{font-size:14.5px;text-decoration:none;color:var(--ink-soft);font-weight:500;transition:color .15s}
+  .nav a:hover{color:var(--accent)}
+  .nav a.lang-nav{color:var(--muted)}
+  .nav a.lang-nav:hover{color:var(--accent)}
+}
+/* language switch */
+.lang-link{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  min-height:36px;padding:0 12px;border-radius:999px;
+  border:1px solid rgba(11,15,16,.16);background:transparent;
+  font-size:13px;font-weight:600;text-decoration:none;color:var(--ink-soft);
+  transition:color .15s,border-color .15s,background-color .15s;
+}
+.lang-link:hover{color:var(--accent);border-color:var(--accent);background:rgba(255,74,33,.06)}
+@media (max-width:600px){
+  .header-inner{gap:10px}
+  .header-actions{gap:7px}
+  .header-actions .btn svg{display:none}
+  .header-actions .btn{padding:0 14px;font-size:13.5px;min-height:42px}
+  .lang-link{padding:0 10px;font-size:12.2px;min-height:34px}
+}
+@media (max-width:359px){
+  .header-actions .btn{display:none}
+}
+.header-actions{display:flex;align-items:center;gap:10px}
+.header-actions .btn{min-height:44px;padding:0 20px;font-size:14.5px}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{position:relative;overflow:hidden;padding-block:clamp(34px,5.5vw,64px) clamp(48px,7vw,92px)}
+.hero::before{
+  content:"";position:absolute;left:50%;top:-38%;width:min(1200px,140%);height:760px;transform:translateX(-38%);
+  background:radial-gradient(closest-side,rgba(255,74,33,.13),rgba(255,74,33,0) 72%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;gap:44px;align-items:center}
+@media (min-width:940px){
+  .hero-grid{grid-template-columns:1.04fr .96fr;gap:56px}
+}
+.hero h1{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(2.7rem,8.4vw,4.6rem);
+  line-height:.97;letter-spacing:-.028em;margin:20px 0 0;
+  max-width:14ch;
+}
+.hero h1 em{font-style:italic;display:inline-block}
+@media (min-width:940px){.hero h1{max-width:13ch}}
+.hero-lead{margin-top:22px;font-size:clamp(15.5px,1.7vw,17.5px);line-height:1.62;color:var(--ink-soft);max-width:46ch}
+.hero-lead strong{font-weight:600;color:var(--ink)}
+.beta-tag{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;background:var(--jade);color:#fff;
+}
+.beta-banner{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  max-width:48ch;margin-top:20px;padding:12px 15px;border-radius:14px;
+  background:rgba(15,107,85,.08);border:1px solid rgba(15,107,85,.26);
+  font-size:14px;line-height:1.5;color:var(--ink-soft);
+}
+.beta-banner strong{font-weight:600;color:var(--ink)}
+.beta-banner .free{font-weight:700;color:var(--jade)}
+.price-pill{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 12px;
+  margin-top:24px;padding:9px 15px;border-radius:999px;
+  background:rgba(255,74,33,.09);border:1px solid rgba(255,74,33,.28);
+  font-size:13.5px;font-weight:600;color:#8A2410;
+}
+.price-pill .sep{width:3px;height:3px;border-radius:50%;background:rgba(138,36,16,.35)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-foot{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:13px;color:var(--muted)}
+.hero-foot span{display:inline-flex;align-items:center;gap:7px}
+.hero-foot svg{color:var(--jade);flex:none}
+.hero-prearrival{
+  display:flex;gap:11px;align-items:flex-start;max-width:46ch;
+  margin-top:20px;padding:12px 15px;border-radius:14px;
+  background:rgba(15,107,85,.07);border:1px solid rgba(15,107,85,.2);
+  font-size:14px;line-height:1.55;color:var(--ink-soft);
+}
+.hero-prearrival svg{flex:none;margin-top:2px;color:var(--jade)}
+.hero-prearrival strong{font-weight:600;color:var(--ink)}
+
+/* Call card */
+.call-wrap{position:relative}
+.call-label{
+  text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px;font-weight:600;
+}
+.call-card{
+  position:relative;max-width:430px;margin-inline:auto;
+  background:linear-gradient(168deg,#171E20 0%,#0B0F10 62%,#0B0F10 100%);
+  border:1px solid rgba(255,255,255,.09);border-radius:26px;
+  padding:18px 18px 20px;color:#F3EFE6;
+  box-shadow:0 40px 80px -46px rgba(11,15,16,.8),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.call-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.call-live{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9DE7CD}
+.dot-pulse{width:7px;height:7px;border-radius:50%;background:var(--jade-bright);animation:pulse 2s infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(56,211,159,.55)}
+  70%{box-shadow:0 0 0 9px rgba(56,211,159,0)}
+  100%{box-shadow:0 0 0 0 rgba(56,211,159,0)}
+}
+.call-shop{font-size:11.5px;color:rgba(243,239,230,.55);text-align:right;line-height:1.35}
+.bubbles{display:flex;flex-direction:column;gap:11px;padding:18px 2px 4px}
+.bubble{max-width:90%;border-radius:15px;padding:10px 13px;font-size:14px;line-height:1.42}
+.bubble p{margin:0}
+.bubble .tr{display:block;margin-top:5px;font-size:11.5px;line-height:1.4;opacity:.7;font-style:italic}
+.bubble-shop{align-self:flex-start;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.07);border-bottom-left-radius:6px}
+.bubble-agent{align-self:flex-end;background:rgba(255,74,33,.17);border:1px solid rgba(255,74,33,.3);border-bottom-right-radius:6px;text-align:left}
+.confirmed{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:14px;padding:12px 14px;border-radius:15px;
+  background:rgba(56,211,159,.11);border:1px solid rgba(56,211,159,.27);
+}
+.confirmed-icon{width:34px;height:34px;border-radius:50%;background:rgba(56,211,159,.16);color:var(--jade-bright);display:grid;place-items:center;flex:none}
+.confirmed b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.confirmed span{display:block;font-size:11.5px;color:rgba(243,239,230,.62);margin-top:1px}
+.call-price{margin-left:auto;text-align:right;font-size:11.5px;color:rgba(243,239,230,.55);flex:none}
+.call-price b{display:block;color:#F3EFE6;font-size:14px}
+
+/* ============================================================
+   Pre-arrival
+   ============================================================ */
+.prearrival-grid{display:grid;gap:28px}
+@media (min-width:900px){
+  .prearrival-grid{grid-template-columns:.92fr 1.08fr;gap:54px;align-items:center}
+}
+.prearrival-head h2{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;
+}
+.prearrival-head h2 em{font-style:italic}
+.prearrival-card{
+  background:var(--paper);border:1px solid var(--line-soft);border-radius:24px;
+  padding:clamp(20px,2.6vw,28px);box-shadow:var(--shadow-sm);
+}
+.prearrival-item{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line-soft)}
+.prearrival-item:first-child{border-top:0;padding-top:2px}
+.prearrival-item:last-child{padding-bottom:2px}
+.prearrival-icon{
+  width:36px;height:36px;border-radius:11px;flex:none;
+  background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;
+}
+.prearrival-item b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.prearrival-item p{margin-top:5px;font-size:13.9px;color:var(--muted);line-height:1.6}
+.prearrival-item p strong{color:var(--ink-soft);font-weight:600}
+.prearrival-foot{
+  margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);
+  font-size:13.4px;line-height:1.55;color:var(--muted);
+}
+.prearrival-foot b{color:var(--ink);font-weight:600}
+
+/* ============================================================
+   Pain band (dark)
+   ============================================================ */
+.pain-head{display:grid;gap:18px}
+@media (min-width:820px){
+  .pain-head{grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+}
+.pain-grid{display:grid;gap:26px;margin-top:clamp(32px,5vw,52px)}
+@media (min-width:820px){.pain-grid{grid-template-columns:repeat(3,1fr);gap:32px}}
+.pain-item{border-top:1px solid rgba(243,239,230,.18);padding-top:18px}
+.pain-num{font-family:var(--display);font-size:13px;letter-spacing:.16em;color:var(--accent)}
+.pain-item h3{font-size:1.1rem;margin-top:9px;letter-spacing:-.015em}
+.pain-item p{margin-top:9px;font-size:14.5px;line-height:1.62;color:rgba(243,239,230,.68)}
+.pain-item p b{color:#F3EFE6;font-weight:600}
+.pain-close{margin-top:clamp(30px,4vw,44px);padding-top:22px;border-top:1px solid rgba(243,239,230,.18);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:15.5px;color:rgba(243,239,230,.82)}
+.pain-close strong{color:#F3EFE6;font-weight:600}
+.pain-close svg{color:var(--accent)}
+
+/* ============================================================
+   Steps
+   ============================================================ */
+.steps{display:grid;gap:18px;margin-top:clamp(30px,4.5vw,48px)}
+@media (min-width:880px){.steps{grid-template-columns:repeat(3,1fr);gap:20px}}
+.step{
+  position:relative;background:var(--paper);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;
+}
+.step-index{font-family:var(--display);font-size:2.5rem;line-height:1;color:var(--accent);letter-spacing:-.02em}
+.step h3{font-size:1.12rem;margin-top:14px;line-height:1.3}
+.step p{margin-top:10px;font-size:14.6px;color:var(--muted);line-height:1.62}
+.step-meta{
+  margin-top:auto;padding-top:16px;font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-soft);border-top:1px dashed var(--line);
+}
+
+/* ============================================================
+   Can / cannot
+   ============================================================ */
+.support-grid{display:grid;gap:18px;margin-top:clamp(30px,4.5vw,48px)}
+@media (min-width:880px){.support-grid{grid-template-columns:1.06fr .94fr;gap:22px}}
+.support-card{background:var(--paper);border:1px solid var(--line-soft);border-radius:22px;padding:clamp(22px,3vw,30px);box-shadow:var(--shadow-sm)}
+.support-card h3{font-size:1.16rem;display:flex;align-items:center;gap:10px}
+.support-card h3 .tag{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(15,107,85,.1);color:var(--jade)}
+.support-card.is-out h3 .tag{background:rgba(11,15,16,.06);color:var(--muted)}
+.support-card > p.sub{margin-top:10px;font-size:14px;color:var(--muted)}
+.support-list{margin-top:14px}
+.support-list li{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.support-list li:last-child{border-bottom:0;padding-bottom:2px}
+.check,.cross{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}
+.check{background:rgba(15,107,85,.1);color:var(--jade)}
+.cross{background:rgba(11,15,16,.06);color:var(--muted)}
+.support-list b{display:block;font-size:14.6px;font-weight:600;letter-spacing:-.01em}
+.support-list span{display:block;font-size:13.4px;color:var(--muted);line-height:1.55;margin-top:2px}
+.support-note{margin-top:18px;font-size:13.2px;color:var(--muted);padding:12px 14px;border-radius:12px;background:var(--cream);border:1px solid var(--line-soft)}
+.support-note b{color:var(--ink-soft)}
+
+/* ============================================================
+   Pricing
+   ============================================================ */
+.beta-callout{
+  display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 16px;
+  margin-top:clamp(24px,3.4vw,32px);padding:clamp(16px,2.2vw,20px) clamp(18px,2.4vw,22px);
+  border-radius:18px;background:rgba(15,107,85,.07);border:1px solid rgba(15,107,85,.24);
+}
+.beta-callout > div{flex:1 1 260px;min-width:0}
+.beta-callout > div > b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.beta-callout b{font-weight:600;color:var(--ink)}
+.beta-callout p{margin-top:6px;font-size:13.8px;line-height:1.58;color:var(--ink-soft)}
+.beta-callout .beta-tag{margin-top:2px}
+.plans{display:grid;gap:18px;margin-top:clamp(20px,3vw,30px)}
+@media (min-width:820px){.plans{grid-template-columns:1fr 1fr;gap:20px;max-width:860px}}
+.plan{
+  position:relative;display:flex;flex-direction:column;
+  background:var(--paper);border:1px solid var(--line);border-radius:24px;
+  padding:clamp(24px,3vw,30px);box-shadow:var(--shadow-sm);
+}
+.plan-featured{background:var(--ink);border-color:var(--ink);color:#F3EFE6;box-shadow:0 34px 70px -44px rgba(11,15,16,.85)}
+.plan-badge{
+  align-self:flex-start;font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;background:rgba(11,15,16,.06);color:var(--muted);margin-bottom:16px;
+}
+.plan-featured .plan-badge{background:rgba(255,74,33,.18);color:#FFB6A2}
+.plan-featured .plan-badge.muted{background:rgba(255,255,255,.09);color:rgba(243,239,230,.65)}
+.plan-name{font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+.plan-price{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.plan-price .amount{font-family:var(--display);font-size:clamp(2.9rem,6vw,3.5rem);line-height:1;letter-spacing:-.03em}
+.plan-price .per{font-size:13.5px;color:var(--muted);line-height:1.35;max-width:9em}
+.plan-featured .plan-price .per{color:rgba(243,239,230,.62)}
+.plan ul{margin-top:20px;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;font-size:14.4px;line-height:1.5;color:var(--ink-soft)}
+.plan-featured li{color:rgba(243,239,230,.85)}
+.plan li svg{flex:none;margin-top:3px;color:var(--jade)}
+.plan-featured li svg{color:var(--jade-bright)}
+.plan .btn{margin-top:26px}
+.plan-foot{margin-top:12px;font-size:12.4px;color:var(--muted);text-align:center}
+.plan-featured .plan-foot{color:rgba(243,239,230,.55)}
+
+/* Comparison table */
+.compare{margin-top:clamp(28px,4vw,40px);background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.compare-head{padding:20px 22px 16px;border-bottom:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.compare-head h3{font-size:1rem;letter-spacing:-.01em}
+.compare-head span{font-size:12.5px;color:var(--muted)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+thead th{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:16px;padding-bottom:14px}
+thead th.us{color:var(--ink)}
+tbody th{font-weight:500;font-size:13.6px;color:var(--muted);white-space:nowrap;width:22%}
+tbody td{font-size:14.4px;color:var(--ink-soft)}
+td.us{font-weight:600;color:var(--ink);background:rgba(255,74,33,.045)}
+thead th.us{background:rgba(255,74,33,.045)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.compare-foot{padding:14px 20px 18px;font-size:12.2px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line-soft)}
+
+/* ============================================================
+   Form
+   ============================================================ */
+.trust-strip{
+  display:grid;gap:14px;padding:clamp(18px,2.4vw,24px);
+  background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);
+}
+@media (min-width:820px){.trust-strip{grid-template-columns:repeat(3,1fr);gap:14px 26px}}
+.trust-step{display:grid;grid-template-columns:auto 1fr;gap:3px 11px;align-items:start}
+.trust-num{
+  grid-row:span 2;width:26px;height:26px;border-radius:50%;
+  background:rgba(15,107,85,.11);color:var(--jade);
+  display:grid;place-items:center;font-size:12.5px;font-weight:700;
+}
+.trust-step > b{font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.trust-step .t{font-size:13px;line-height:1.5;color:var(--muted)}
+.trust-step .t b{font-weight:600;color:var(--jade)}
+.trust-note{grid-column:1/-1;border-top:1px solid var(--line-soft);padding-top:13px;font-size:13px;color:var(--muted)}
+.trust-note b{color:var(--jade);font-weight:600}
+.request-grid{display:grid;gap:32px;margin-top:clamp(24px,3.4vw,34px)}
+@media (min-width:940px){
+  .request-grid{grid-template-columns:.82fr 1.18fr;gap:48px;align-items:start}
+}
+.request-aside{position:sticky;top:96px;display:none}
+@media (min-width:940px){.request-aside{display:block}}
+.request-aside h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.6vw,2.7rem);line-height:1.03;letter-spacing:-.02em;margin-top:14px}
+.request-aside h2 em{font-style:italic}
+.request-aside .section-lead{margin-top:16px}
+.aside-list{margin-top:26px;display:grid;gap:14px}
+.aside-list li{display:flex;gap:11px;font-size:13.8px;color:var(--muted);line-height:1.55}
+.aside-list svg{flex:none;margin-top:2px;color:var(--jade)}
+.aside-price{margin-top:26px;padding:16px 18px;border-radius:16px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.aside-price b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+
+.form-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:26px;
+  padding:clamp(22px,3.4vw,36px);box-shadow:var(--shadow-md);
+  scroll-margin-top:92px;
+}
+.form-head{margin-bottom:22px}
+.form-head h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,4vw,1.95rem);letter-spacing:-.02em;line-height:1.05}
+.form-head p{margin-top:8px;font-size:14px;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:7px}
+.field > label,.field-label{font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--ink-soft)}
+.field .opt{font-weight:400;color:var(--muted)}
+.field .hint{font-size:12.3px;color:var(--muted);line-height:1.45}
+input[type=text],input[type=email],input[type=date],input[type=time],input[type=number],textarea{
+  width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+  background:#FBFAF6;border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px;min-height:50px;transition:border-color .15s,box-shadow .15s,background-color .15s;
+}
+input[type=text],input[type=email],input[type=number],textarea{-webkit-appearance:none;appearance:none}
+input[type=date],input[type=time]{min-height:50px;-webkit-min-logical-height:1em}
+textarea{min-height:88px;resize:vertical;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#9AA1A4}
+input:hover,textarea:hover{border-color:rgba(11,15,16,.2)}
+input:focus,textarea:focus{outline:none;background:#fff;border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,74,33,.17)}
+input:user-invalid,textarea:user-invalid{border-color:rgba(200,50,30,.55);background:#FFF7F5}
+.field-row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.form-grid{display:grid;gap:18px}
+@media (min-width:700px){.form-grid.cols-2{grid-template-columns:1fr 1fr}}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:600px){.segmented{grid-template-columns:repeat(4,1fr)}}
+.segmented input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.segmented label{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:46px;padding:9px 8px;border-radius:12px;border:1px solid var(--line);
+  background:#FBFAF6;font-size:13.5px;font-weight:500;color:var(--ink-soft);cursor:pointer;
+  transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s;line-height:1.25;
+}
+.segmented label:hover{border-color:rgba(11,15,16,.24)}
+.segmented input:checked + label{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.segmented input:focus-visible + label{outline:2px solid var(--accent);outline-offset:2px}
+.segmented-3{grid-template-columns:repeat(3,1fr)}
+.segmented-3 label{font-size:12.6px;padding:8px 6px;line-height:1.2}
+@media (min-width:600px){.segmented-3{grid-template-columns:repeat(3,1fr)}.segmented-3 label{font-size:13.2px;padding:9px 8px}}
+.ask-box{display:grid;gap:15px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#FBFAF6}
+.ask-box .segmented label{background:#fff}
+.form-actions{margin-top:22px;display:grid;gap:12px}
+.form-disclaimer{font-size:12.3px;color:var(--muted);text-align:center;line-height:1.5}
+.form-disclaimer b{color:var(--ink-soft);font-weight:600}
+.legend-required{font-weight:400;color:var(--muted)}
+.form-error{margin-top:2px;padding:13px 15px;border-radius:12px;background:#FFF4F1;border:1px solid rgba(200,50,30,.28);color:#8A2A18;font-size:13.2px;line-height:1.55}
+.form-error a{color:inherit;font-weight:600;text-decoration:underline;overflow-wrap:anywhere}
+.form-error[hidden]{display:none}
+
+/* Success */
+.success{display:none}
+.form-card.is-success #booking-form{display:none}
+.form-card.is-success .form-head{display:none}
+.form-card.is-success .success{display:block}
+.success-icon{width:52px;height:52px;border-radius:50%;background:rgba(15,107,85,.1);color:var(--jade);display:grid;place-items:center;margin-bottom:16px}
+.success h3{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,4.4vw,2.4rem);letter-spacing:-.02em;line-height:1.05}
+.success h3:focus{outline:none}
+.success-lead{margin-top:10px;font-size:14.6px;color:var(--muted);line-height:1.6}
+.success-lead strong{color:var(--ink);font-weight:600;word-break:break-word}
+.summary{margin-top:20px;padding:18px;border-radius:16px;background:var(--cream);border:1px solid var(--line-soft);display:grid;gap:11px}
+.summary-row{display:flex;justify-content:space-between;align-items:baseline;gap:18px;font-size:13.8px}
+.summary-row > span{color:var(--muted);flex:none}
+.summary-row > strong{font-weight:600;text-align:right;word-break:break-word;line-height:1.4}
+.summary-row[hidden]{display:none}
+.success-note{margin-top:16px;font-size:12.8px;color:var(--muted);line-height:1.55;padding:12px 14px;border-radius:12px;border:1px dashed var(--line)}
+.success .btn{margin-top:20px}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq{margin-top:clamp(26px,4vw,40px);border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:21px 2px;cursor:pointer;list-style:none;font-size:16px;font-weight:600;letter-spacing:-.012em;
+  transition:color .15s;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--accent)}
+.faq-icon{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .22s,background-color .22s,color .22s,border-color .22s}
+.faq-item[open] .faq-icon{transform:rotate(45deg);background:var(--ink);border-color:var(--ink);color:#fff}
+.faq-answer{padding:0 44px 24px 2px;font-size:14.8px;color:var(--muted);line-height:1.66;max-width:72ch}
+.faq-answer b{color:var(--ink-soft);font-weight:600}
+.faq-answer a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+
+/* ============================================================
+   Final CTA
+   ============================================================ */
+.final{position:relative;overflow:hidden;text-align:center;padding-block:clamp(56px,8vw,96px)}
+.final::before{
+  content:"";position:absolute;left:50%;top:-30%;width:900px;height:520px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(255,74,33,.22),rgba(255,74,33,0) 70%);pointer-events:none;
+}
+.final-inner{position:relative;max-width:640px;margin-inline:auto}
+.final h2{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,5.4vw,3.4rem);line-height:1.02;letter-spacing:-.025em}
+.final h2 em{font-style:italic}
+.final p{margin-top:16px;font-size:15.5px;color:rgba(243,239,230,.7)}
+.final .btn{margin-top:28px}
+.final p.final-note{margin-top:14px;font-size:12.5px;color:rgba(243,239,230,.5);letter-spacing:.01em}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer{background:var(--ink);color:rgba(243,239,230,.62);border-top:1px solid rgba(243,239,230,.1);padding-block:40px 34px}
+.footer-top{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:flex-start}
+.footer-brand .brand{color:#F3EFE6}
+.footer-brand .brand-mark{background:rgba(255,255,255,.1)}
+.footer-tag{margin-top:12px;font-size:13.5px;max-width:30ch;line-height:1.55}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13.5px}
+.footer-links a{text-decoration:none;transition:color .15s}
+.footer-links a:hover{color:#F3EFE6}
+.footer-legal{margin-top:32px;padding-top:20px;border-top:1px solid rgba(243,239,230,.1);display:grid;gap:8px;font-size:11.8px;line-height:1.6;color:rgba(243,239,230,.55)}
+.footer-legal .copy{color:rgba(243,239,230,.6);font-size:12.4px}
+
+/* ============================================================
+   Mobile sticky CTA
+   ============================================================ */
+.mobile-cta{
+  position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;
+  display:none;
+}
+.mobile-cta a{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;
+  background:var(--ink);color:#fff;padding:13px 16px 13px 20px;border-radius:18px;
+  box-shadow:0 18px 40px -18px rgba(11,15,16,.85);border:1px solid rgba(255,255,255,.08);
+}
+.mobile-cta b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.mobile-cta small{display:block;font-size:11.5px;color:rgba(243,239,230,.6);margin-top:1px}
+.mobile-cta .arrow{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#0B0F10;display:grid;place-items:center;flex:none}
+@media (max-width:760px){
+  body.show-mobile-cta .mobile-cta{display:block}
+  body.show-mobile-cta{padding-bottom:84px}
+}
+
+/* ============================================================
+   Reveal
+   ============================================================ */
+html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+html.js .reveal.in{opacity:1;transform:none}
+html.js .reveal.d1{transition-delay:.07s}
+html.js .reveal.d2{transition-delay:.14s}
+html.js .reveal.d3{transition-delay:.21s}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  .dot-pulse{animation:none}
+}
+
+/* very small phones */
+@media (max-width:399px){
+  .brand{font-size:17px}
+  .header-actions .btn{padding:0 14px;font-size:13.5px;min-height:42px}
+  .hero h1{font-size:2.45rem}
+  .hero-cta .btn{width:100%}
+  .plan-price .amount{font-size:2.7rem}
+}
+/* ============================================================
+   Japanese typography overrides
+   ============================================================ */
+:root{
+  --sans:"Noto Sans JP","Inter",-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  --display:"Instrument Serif","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+body{
+  font-feature-settings:"palt" 1;
+  line-break:strict;
+  word-break:normal;
+  overflow-wrap:anywhere;
+}
+html{scroll-behavior:smooth}
+a{text-underline-offset:3px}
+.hero h1{
+  font-size:clamp(2.05rem,7.4vw,3.85rem);
+  line-height:1.16;letter-spacing:.005em;font-weight:500;max-width:17ch;
+}
+@media (min-width:940px){.hero h1{max-width:15ch}}
+.section-head h2,.prearrival-head h2,.request-aside h2,.final h2,.success h3,.form-head h2{
+  line-height:1.24;letter-spacing:.01em;font-weight:500;
+}
+.hero h1 em,.section-head h2 em,.prearrival-head h2 em,.request-aside h2 em,.final h2 em{
+  font-style:normal;color:var(--accent);
+}
+.section-dark h2 em,.final h2 em{color:#FF8A6B}
+.eyebrow{letter-spacing:.09em;text-transform:none;font-size:11.5px}
+.hero-lead,.section-lead,.step p,.prearrival-item p,.faq-answer,.plan li,.trust-step .t,.support-list span{line-height:1.78}
+.hero-lead{max-width:40ch}
+.section-lead{max-width:48ch}
+.faq-item summary{line-height:1.55;font-size:15.5px}
+.faq-answer{padding-right:8px}
+.faq-answer b,.hero-lead strong,.beta-banner strong,.prearrival-item p strong{font-weight:600}
+.plan-price .per{max-width:11em;line-height:1.45}
+.beta-tag,.plan-badge,.trust-num,.call-label,.step-meta,.section-eyebrow{letter-spacing:.06em;text-transform:none}
+.beta-tag{font-size:11px}
+.plan-badge{font-size:11px}
+.price-pill{font-size:12.8px;line-height:1.6;border-radius:16px}
+.beta-banner{font-size:13.6px;line-height:1.65}
+.hero-prearrival{font-size:13.6px;line-height:1.7}
+.hero-foot{line-height:1.5}
+.segmented label{font-size:13px;line-height:1.3}
+.segmented-3 label{font-size:11.8px}
+.field > label,.field-label,legend{line-height:1.45}
+.faq-icon{flex:none}
+.call-card .bubble .tr{font-style:normal;opacity:.72}
+.call-card .bubble p{line-height:1.5}
+.bubble{font-size:13.4px}
+.call-shop{line-height:1.45}
+.compare-foot,.form-disclaimer,.success-note,.footer-legal{line-height:1.7}
+td,th{line-height:1.6}
+.compare-head span{line-height:1.5}
+.support-list li{gap:12px}
+.aside-list li{line-height:1.65}
+/* language switch */
+.lang-link{
+  display:inline-flex;align-items:center;gap:6px;flex:none;
+  min-height:36px;padding:0 12px;border-radius:999px;
+  border:1px solid rgba(11,15,16,.16);background:transparent;
+  font-size:13px;font-weight:600;text-decoration:none;color:var(--ink-soft);
+  transition:color .15s,border-color .15s,background-color .15s;
+}
+.lang-link:hover{color:var(--accent);border-color:var(--accent);background:rgba(255,74,33,.06)}
+.nav a.lang-nav{color:var(--muted)}
+@media (max-width:600px){
+  .header-inner{gap:10px}
+  .header-actions{gap:7px}
+  .header-actions .btn svg{display:none}
+  .header-actions .btn{padding:0 14px;font-size:13.5px;min-height:42px}
+  .lang-link{padding:0 10px;font-size:12.2px;min-height:34px}
+  .brand{font-size:17px}
+  .brand-mark{width:29px;height:29px}
+}
+@media (max-width:359px){
+  .header-actions .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="RingSeoul ホーム">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+          <path d="M17.4 6.6a7.7 7.7 0 0 1 0 10.8M6.6 17.4a7.7 7.7 0 0 1 0-10.8"/>
+        </svg>
+      </span>
+      RingSeoul
+    </a>
+    <nav class="nav" aria-label="メイン">
+      <ul>
+        <li><a href="#before-you-land">到着前に</a></li>
+        <li><a href="#how">仕組み</a></li>
+        <li><a href="#coverage">対象</a></li>
+        <li><a href="#pricing">料金</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a class="lang-nav" href="../" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-link" href="../" hreflang="en" lang="en" aria-label="Switch to English">English</a>
+      <a class="btn btn-primary btn-sm" href="#request">
+        予約する
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">韓国のいいお店は、電話でしか予約できない</span>
+        <h1>韓国に着く前に、<em>電話で予約しておく。</em></h1>
+        <p class="hero-lead">
+          RingSeoul は24時間365日、韓国のレストラン・美容室・ネイルサロン・クリニックに
+          <strong>韓国語で電話して、お客様の名前で予約を取る</strong>予約代行です。
+          韓国の電話番号も、NAVERの本人認証も、頼める韓国人の友人も要りません。
+        </p>
+        <p class="beta-banner">
+          <span class="beta-tag">ベータ版</span>
+          <span><strong>予約が確定した最初の5件は$0（無料）。</strong> 6件目からは1件$6、<span class="free">予約できなければ$0です。</span></span>
+        </p>
+        <p class="hero-prearrival">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          <span><strong>到着前に予約を。</strong> 人気店は1〜2週間前から埋まります。+82の番号も時差の心配もなく、出国前に席を押さえられます。</span>
+        </p>
+        <div class="price-pill">
+          <span>最初の5件：$0</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>以降は1件$6</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span>予約できなければ$0</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#request">
+            予約を申し込む
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#how">先に仕組みを見る</a>
+        </div>
+        <div class="hero-foot">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            月額なし
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            予約金₩180,000は不要
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            日本語で申し込めます
+          </span>
+        </div>
+      </div>
+
+      <div class="call-wrap reveal d1">
+        <p class="call-label">通話サンプル · ヨンナム洞（延南洞）のレストランへ</p>
+        <div class="call-card" role="img" aria-label="通話サンプル：AIエージェントが韓国語でヨンナム洞のレストランに電話し、20時に2名の席を確保。ベータ期間中は無料。">
+          <div class="call-top">
+            <span class="call-live"><span class="dot-pulse" aria-hidden="true"></span>通話中 · 00:41</span>
+            <span class="call-shop">発信 · 070-••••-2184<br>ソウル・延南洞</span>
+          </div>
+          <div class="bubbles">
+            <div class="bubble bubble-shop">
+              <p>여보세요, 어서 오세요.</p>
+              <span class="tr">もしもし、いらっしゃいませ。</span>
+            </div>
+            <div class="bubble bubble-agent">
+              <p>안녕하세요, 오늘 저녁 7시 반에 두 명 예약 가능할까요?</p>
+              <span class="tr">こんにちは。今夜7時半に2名で予約できますか？</span>
+            </div>
+            <div class="bubble bubble-shop">
+              <p>7시 반은 마감이고, 8시는 되는데요.</p>
+              <span class="tr">7時半は満席ですが、8時なら大丈夫です。</span>
+            </div>
+            <div class="bubble bubble-agent">
+              <p>그럼 8시로 부탁드립니다. 이름은 Emma Clarke입니다.</p>
+              <span class="tr">では8時でお願いします。名前はEmma Clarkeです。</span>
+            </div>
+            <div class="bubble bubble-shop">
+              <p>네, 8시 두 분 예약 잡아드렸습니다.</p>
+              <span class="tr">はい、8時に2名でお取りしました。</span>
+            </div>
+          </div>
+          <div class="confirmed">
+            <span class="confirmed-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <div>
+              <b>予約確定</b>
+              <span>20:00 · 2名 · 確定内容をメールで</span>
+            </div>
+            <div class="call-price"><b>$0</b>ベータ · 最初の5件無料</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PRE-ARRIVAL ============================ -->
+  <section class="section section-tight section-white" id="before-you-land">
+    <div class="wrap prearrival-grid">
+      <div class="prearrival-head reveal">
+        <span class="eyebrow">到着前に</span>
+        <h2>飛行機に乗る前に、<em>予約を終わらせる。</em></h2>
+        <p class="section-lead">
+          ソウルの小さな人気店は、1〜2週間前から夜の席が埋まります。しかも予約は
+          「電話・韓国語・お店の営業時間内」だけ。日本にいながら、フライトの前に
+          全部すませておけます。到着初日にキャンセル待ちへ並ぶ必要はありません。
+        </p>
+      </div>
+
+      <div class="prearrival-card reveal d1">
+        <div class="prearrival-item">
+          <span class="prearrival-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </span>
+          <div>
+            <b>韓国の電話番号は、まだ要りません</b>
+            <p>+82のSIMも、韓国のカードも、<strong>本人認証（본인인증）</strong>も不要。通話はこちらの韓国回線から、お客様の名前で行います。日本からリンクを送るだけです。</p>
+          </div>
+        </div>
+        <div class="prearrival-item">
+          <span class="prearrival-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          </span>
+          <div>
+            <b>起きている必要はありません</b>
+            <p>お店の営業時間は韓国時間です。こちらがその時間内にかけるので、予約のためにアラームをセットする必要はありません。</p>
+          </div>
+        </div>
+        <div class="prearrival-item">
+          <span class="prearrival-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+          </span>
+          <div>
+            <b>人気店は1〜2週間前が勝負</b>
+            <p>週末のディナー、土日のカラー、クリニックの枠。出発前に押さえておけば、最初の数日を「空きが出るのを待つ」ことに使わずに済みます。</p>
+          </div>
+        </div>
+        <div class="prearrival-foot">
+          <b>1〜2週間後の旅行ですか？</b> いま送ってください。ソウルの営業時間内に電話し、出発前に確定内容をメールでお送りします。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PAIN ============================ -->
+  <section class="section section-dark">
+    <div class="wrap">
+      <div class="pain-head">
+        <div class="section-head">
+          <span class="eyebrow">なぜ難しいのか</span>
+          <h2>韓国のいいお店は、<em>ネット予約</em>を受け付けていません。</h2>
+        </div>
+        <p class="section-lead">
+          問題は韓国語が話せないことではありません。お店の予約手段が「電話」しかなく、
+          しかも韓国語で、営業時間内に人が出る、という点です。
+        </p>
+      </div>
+
+      <div class="pain-grid">
+        <div class="pain-item reveal">
+          <span class="pain-num">01</span>
+          <h3>韓国の番号という壁</h3>
+          <p>韓国のアプリや予約ページは国内番号と<b>本人認証（본인인증）</b>を確認します。+81の番号は静かに失敗するのではなく、フォーム自体が受け付けません。</p>
+        </div>
+        <div class="pain-item reveal d1">
+          <span class="pain-num">02</span>
+          <h3>電話だけ、韓国語だけ</h3>
+          <p>席が8つだけのカウンター、1人で切る美容室、商店街のクリニック。旅の記憶に残るお店ほど、予約は電話だけ。サイトも英語もメールもありません。</p>
+        </div>
+        <div class="pain-item reveal d2">
+          <span class="pain-num">03</span>
+          <h3>送れない予約金</h3>
+          <p>韓国の銀行振込で予約金を払って初めて席を押さえる店もあります。韓国のカードがなければ予約できず、旅行者は諦めるか、韓国人の友人に頼むしかありません。</p>
+        </div>
+      </div>
+
+      <p class="pain-close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        <span><strong>その隙間を埋めるのが RingSeoul です。</strong> リンクを送るだけ。電話はこちらがします。</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ HOW ============================ -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">仕組み</span>
+        <h2>3ステップ。<em>メール1通。</em></h2>
+        <p class="section-lead">
+          電話で韓国語を話す必要も、お店の営業時間に起きている必要もありません。
+          リクエストは世界のどこからでも、お店の営業時間内に電話します。
+        </p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-index">01</span>
+          <h3>お店を送る</h3>
+          <p>NAVERマップ・Googleマップ・Instagramのリンクを貼るだけ。店名とエリアだけでも大丈夫です。希望日時の第1希望と第2希望、人数を添えてください。</p>
+          <p class="step-meta">およそ1分</p>
+        </article>
+        <article class="step reveal d1">
+          <span class="step-index">02</span>
+          <h3>韓国語で電話します</h3>
+          <p>韓国語を話すエージェントがお店に電話し、よくある質問に対応します。第1希望が埋まっていれば第2希望を提案し、確定するまで電話を切らないようにします。</p>
+          <p class="step-meta">お店の営業時間内</p>
+        </article>
+        <article class="step reveal d2">
+          <span class="step-index">03</span>
+          <h3>確定内容が届きます</h3>
+          <p>確定した日時・住所・当日お店で伝え方をメールでお送りします。$6はお店がOKした後だけ。ベータ期間中の最初の5件は無料です。</p>
+          <p class="step-meta">通常24時間以内</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ COVERAGE ============================ -->
+  <section class="section section-white" id="coverage">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">対象</span>
+        <h2>予約できるもの — <em>できないもの</em></h2>
+        <p class="section-lead">
+          できない電話でお金をいただく前に、先に正直に伝えます。
+          下の右側に当てはまるお店は、支払いの前にそうお伝えします。
+        </p>
+      </div>
+
+      <div class="support-grid">
+        <div class="support-card reveal">
+          <h3>電話できる <span class="tag">対象</span></h3>
+          <p class="sub">韓国語を話す人が、前払いなしで電話予約できるお店なら大丈夫です。</p>
+          <ul class="support-list">
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <b>ローカルのレストラン</b>
+                <span>商店街の食堂、焼肉、韓屋の厨房。英語のアプリには出てこないお店。</span>
+              </div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <b>個人の美容室・バーバー</b>
+                <span>カット、カラー、パーマ。1人で切るサロンも。</span>
+              </div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <b>ネイル・まつげサロン</b>
+                <span>ジェル、エクステ、まつげパーマ、眉。</span>
+              </div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <b>クリニック・韓医院（한의원）</b>
+                <span>一般クリニック、皮膚科の相談、韓方。予約を取るだけで、医療的な判断はしません。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="support-card is-out reveal d1">
+          <h3>まだできない <span class="tag">今は不可</span></h3>
+          <p class="sub">ベータ期間中は意図的に外しています。順次対応していきます。</p>
+          <ul class="support-list">
+            <li>
+              <span class="cross" aria-hidden="true">✕</span>
+              <div>
+                <b>前払いの予約金が必要な店</b>
+                <span>韓国の銀行振込や韓国カード払いでしか席を押さえないお店は、代行できません。</span>
+              </div>
+            </li>
+            <li>
+              <span class="cross" aria-hidden="true">✕</span>
+              <div>
+                <b>CatchTable・NAVER予約だけの順番待ち</b>
+                <span>アプリの順番待ちだけで予約するお店は、電話で先に進めません。</span>
+              </div>
+            </li>
+            <li>
+              <span class="cross" aria-hidden="true">✕</span>
+              <div>
+                <b>チェーン店・ホテル</b>
+                <span>大手はネット予約か中央のコールセンターのみで、店舗に直通しないことが多いです。</span>
+              </div>
+            </li>
+            <li>
+              <span class="cross" aria-hidden="true">✕</span>
+              <div>
+                <b>チケット・イベント</b>
+                <span>コンサート、スポーツ、パッケージツアーは別の販売システムになります。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="support-note reveal">
+        <b>お店が決まっていない？</b> メモを添えてそのまま送ってください。電話で予約できるお店か確認し、料金が発生する前に返信します。
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ PRICING ============================ -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">料金</span>
+        <h2>分単位ではなく、<em>予約に対して。</em></h2>
+        <p class="section-lead">
+          人間のコンシェルジュは、多額の前払いのうえ1分単位で請求します。
+          RingSeoul は1件$6の定額。お店が確定した後だけ、一度だけ。
+          ベータ期間中の最初の5件は無料です。
+        </p>
+      </div>
+
+      <div class="beta-callout reveal">
+        <span class="beta-tag">ベータ版</span>
+        <div>
+          <b>予約が確定した最初の5件は$0（無料）です。</b>
+          <p>
+            クーポンもカードも要りません。実際の電話を試してもらうために、確定した最初の5件の料金をいただきません。
+            6件目からは下記の料金です：Single Call <b>$6</b>、Seoul Trip Pass <b>$15</b>。
+            どちらを選んでも、<b>予約できなければ$0</b>。電話が通じない・お店が取れない場合はいただきません。
+          </p>
+        </div>
+      </div>
+
+      <div class="plans">
+        <div class="plan reveal">
+          <span class="plan-badge">1件だけ</span>
+          <h3 class="plan-name">Single Call</h3>
+          <p class="plan-price"><span class="amount">$6</span><span class="per">予約確定1件につき</span></p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>お店1軒に代わりに電話</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>第1希望・第2希望の日時</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>確定内容をメールで</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>確定できなければ$0</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#request">予約を申し込む</a>
+          <p class="plan-foot">アカウント不要、カード登録なし、月額なし。</p>
+        </div>
+
+        <div class="plan plan-featured reveal d1">
+          <span class="plan-badge">ソウル滞在に</span>
+          <h3 class="plan-name">Seoul Trip Pass</h3>
+          <p class="plan-price"><span class="amount">$15</span><span class="per">確定3件 · 1件あたり$5</span></p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3軒まで、どのお店でも</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>ディナー・美容室・クリニックを1つで</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>それぞれに確定メール</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>確定できなければ$0</li>
+          </ul>
+          <a class="btn btn-light btn-block" href="#request">パスで申し込む</a>
+          <p class="plan-foot">単発3件より$3お得。</p>
+        </div>
+      </div>
+
+      <div class="compare reveal">
+        <div class="compare-head">
+          <h3>RingSeoul と 人間のコンシェルジュ</h3>
+          <span>同じことを、時間課金なしで。</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">RingSeoul と人間のコンシェルジュの比較</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">項目</span></th>
+                <th scope="col" class="us">RingSeoul</th>
+                <th scope="col">人間のコンシェルジュ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">料金</th>
+                <td class="us">1件$6（最初の5件無料）</td>
+                <td>1分₩1,250〜2,000<br>（約$0.90〜1.45）</td>
+              </tr>
+              <tr>
+                <th scope="row">前払い</th>
+                <td class="us">なし</td>
+                <td>最低予約金₩180,000<br>（約$130）＋カード手数料8.5%</td>
+              </tr>
+              <tr>
+                <th scope="row">最低利用額</th>
+                <td class="us">なし</td>
+                <td>対応前に全額の予約金</td>
+              </tr>
+              <tr>
+                <th scope="row">請求のタイミング</th>
+                <td class="us">お店が確定した後だけ</td>
+                <td>最初の1分から（成約の有無を問わず）</td>
+              </tr>
+              <tr>
+                <th scope="row">対応時間</th>
+                <td class="us">24時間受付・営業時間内に電話</td>
+                <td>限られた営業時間</td>
+              </tr>
+              <tr>
+                <th scope="row">スピード</th>
+                <td class="us">通常24時間以内</td>
+                <td>担当者の空き待ち</td>
+              </tr>
+              <tr>
+                <th scope="row">内容</th>
+                <td class="us">お客様の名前でお店に韓国語で電話</td>
+                <td>チャット中心・分単位の課金</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-foot">
+          人間のコンシェルジュの数値は、2026年11月時点で公開されている韓国コンシェルジュの料金
+          （1分₩1,250〜2,000、最低予約金₩180,000、カード手数料8.5%）に基づきます。RingSeoul の料金はベータ価格（USD）です。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ REQUEST ============================ -->
+  <section class="section" id="request">
+    <div class="wrap">
+      <div class="trust-strip reveal" aria-label="申し込みから予約確定までの流れ">
+        <div class="trust-step">
+          <span class="trust-num" aria-hidden="true">1</span>
+          <b>リクエストを送る</b>
+          <span class="t">2分。お店、希望日時、予約する名前。この時点では料金は発生しません。</span>
+        </div>
+        <div class="trust-step">
+          <span class="trust-num" aria-hidden="true">2</span>
+          <b>韓国から電話します</b>
+          <span class="t">AIエージェントが韓国の番号（070）から、韓国語で、韓国の営業時間内に電話します。</span>
+        </div>
+        <div class="trust-step">
+          <span class="trust-num" aria-hidden="true">3</span>
+          <b>通常24時間以内にご連絡</b>
+          <span class="t">確定した日時、またはお店が何と言ったかをそのまま。<b>予約できなければ$0。</b></span>
+        </div>
+        <p class="trust-note"><b>ベータ版：</b>予約が確定した最初の5件は無料。電話が通っても支払いはありません。</p>
+      </div>
+    </div>
+    <div class="wrap request-grid">
+      <aside class="request-aside">
+        <span class="eyebrow">アーリーアクセス・ベータ</span>
+        <h2>お店を教えてください。<br><em>電話はこちらがします。</em></h2>
+        <p class="section-lead">
+          すべてのリクエストは担当者が確認し、韓国語を話すエージェントが電話します。
+          ベータ期間中は都市ごとに順次対応しているため、返信に少し時間がかかる場合がありますが、
+          予約が成立しなかった場合の料金はいただきません。
+        </p>
+        <ul class="aside-list">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            韓国の電話番号も、NAVER・カカオのアカウントも不要
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            韓国語で電話し、確定内容はメールでお送りします
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            最初の5件は無料 · $6はお店がOKした後だけ
+          </li>
+        </ul>
+        <div class="aside-price">
+          <b>いま支払いはありません</b>
+          予約が確定した最初の5件は無料。6件目以降も、予約が確定してからメールで$6の支払いリンクをお送りします。
+        </div>
+      </aside>
+
+      <div class="form-card" id="form-card">
+        <div class="form-head">
+          <h2>予約を申し込む</h2>
+          <p>入力は2分、電話はこちらで。</p>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <input type="hidden" name="page_lang" value="ja">
+          <input type="hidden" name="page_path" value="/ja/">
+          <div class="form-grid">
+            <fieldset>
+              <legend>お店の種類 <span class="legend-required">（必須）</span></legend>
+              <div class="segmented">
+                <input type="radio" name="sector" id="sector-restaurant" value="Restaurant" data-label="レストラン" checked>
+                <label for="sector-restaurant">レストラン</label>
+                <input type="radio" name="sector" id="sector-beauty" value="Hair &amp; Beauty" data-label="美容・ヘア">
+                <label for="sector-beauty">美容・ヘア</label>
+                <input type="radio" name="sector" id="sector-clinic" value="Clinic" data-label="クリニック">
+                <label for="sector-clinic">クリニック</label>
+                <input type="radio" name="sector" id="sector-other" value="Other" data-label="その他">
+                <label for="sector-other">その他</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="shop">店名またはリンク <span class="legend-required">（必須）</span></label>
+              <input type="text" id="shop" name="shop" required maxlength="300" autocomplete="off"
+                     placeholder="例：延南洞のビストロ — NAVERマップ／Googleマップ／Instagramのリンク">
+              <span class="hint">リンクがいちばん確実です。店名＋エリアでも大丈夫。</span>
+            </div>
+
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="date1">第1希望 — 日付 <span class="legend-required">（必須）</span></label>
+                <input type="date" id="date1" name="date1" required>
+              </div>
+              <div class="field">
+                <label for="time1">第1希望 — 時刻 <span class="legend-required">（必須）</span></label>
+                <input type="time" id="time1" name="time1" required step="900">
+              </div>
+            </div>
+
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="date2">第2希望 — 日付 <span class="opt">（任意）</span></label>
+                <input type="date" id="date2" name="date2">
+              </div>
+              <div class="field">
+                <label for="time2">第2希望 — 時刻 <span class="opt">（任意）</span></label>
+                <input type="time" id="time2" name="time2" step="900">
+              </div>
+            </div>
+            <span class="hint" style="margin-top:-8px">第1希望が埋まっていたら、こちらをお店に提案します。</span>
+
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="party">人数 <span class="legend-required">（必須）</span></label>
+                <input type="number" id="party" name="party" min="1" max="30" step="1" value="2" required inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="name">予約する名前 <span class="legend-required">（必須）</span></label>
+                <input type="text" id="name" name="name" required maxlength="80" autocomplete="name" placeholder="お店に伝える名前">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">メールアドレス <span class="legend-required">（必須）</span></label>
+              <input type="email" id="email" name="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="name@yourmail.com">
+              <span class="hint">確定内容、または取れなかった理由をお送りします。</span>
+            </div>
+
+            <div class="field">
+              <label for="notes">お店に伝えておきたいこと <span class="opt">（任意）</span></label>
+              <textarea id="notes" name="notes" maxlength="500" placeholder="アレルギー、指名のスタイリスト、受けたいメニュー、車いすでの入店など"></textarea>
+            </div>
+
+            <div class="ask-box">
+              <fieldset>
+                <legend>予約が確定したら$6を払いますか？ <span class="legend-required">（任意）</span></legend>
+                <div class="segmented segmented-3">
+                  <input type="radio" name="pay6" id="pay6-yes" value="Yes">
+                  <label for="pay6-yes">はい</label>
+                  <input type="radio" name="pay6" id="pay6-maybe" value="Maybe">
+                  <label for="pay6-maybe">たぶん</label>
+                  <input type="radio" name="pay6" id="pay6-no" value="No (free beta only)">
+                  <label for="pay6-no">いいえ（無料のみ）</label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="contact_handle">Instagram または WhatsApp <span class="opt">（任意・すぐ連絡したい場合）</span></label>
+                <input type="text" id="contact_handle" name="contact_handle" maxlength="80" autocomplete="off" placeholder="@handle — または国番号つきの番号">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span id="submit-label">この内容で申し込む</span>
+              <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <p class="form-disclaimer">
+              <b>いま料金は発生しません。</b> ベータ期間中の予約確定の最初の5件は無料。
+              6件目以降も、お店が確定した場合だけ、メールの支払いリンクで$6をお支払いいただきます。
+              予約できなかった場合は$0です。メールアドレスはこのリクエストにのみ使います。
+            </p>
+          </div>
+          <noscript><p class="form-disclaimer" style="margin-top:10px">このフォームの送信にはJavaScriptが必要です。有効にしてから、もう一度お試しください。</p></noscript>
+        </form>
+
+        <div class="success" id="success" aria-live="polite">
+          <div class="success-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <span class="eyebrow">アーリーアクセス・ベータ</span>
+          <h3 id="success-title" tabindex="-1" style="margin-top:10px">受け付けました。</h3>
+          <p class="success-lead">
+            お店の営業時間内に電話し、
+            <strong id="s-email">メールアドレス</strong>
+            に、確定した内容か、うまくいかなかった場合の内容をお送りします。
+          </p>
+
+          <div class="summary" role="group" aria-label="リクエストの内容">
+            <div class="summary-row"><span>リクエスト</span><strong id="s-id">—</strong></div>
+            <div class="summary-row"><span>お店</span><strong id="s-shop">—</strong></div>
+            <div class="summary-row"><span>種類</span><strong id="s-sector">—</strong></div>
+            <div class="summary-row"><span>第1希望</span><strong id="s-first">—</strong></div>
+            <div class="summary-row" id="s-second-row" hidden><span>第2希望</span><strong id="s-second">—</strong></div>
+            <div class="summary-row"><span>人数</span><strong id="s-party">—</strong></div>
+            <div class="summary-row"><span>名前</span><strong id="s-name">—</strong></div>
+          </div>
+
+          <p class="success-note">
+            料金は発生していません。お店が確定すれば、通常24時間以内にメールでご連絡します
+            （最初の5件なら無料、以降は$6の支払いリンク）。確定しなかった場合は料金はかからず、
+            別の日時や近いお店を提案します。
+          </p>
+          <button type="button" class="btn btn-ghost btn-block" id="again">もう1件申し込む</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section section-white" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">よくある質問</span>
+        <h2>最初の電話の前に、<em>聞かれること。</em></h2>
+      </div>
+
+      <div class="faq reveal">
+        <details class="faq-item" open>
+          <summary>
+            最初の5件は本当に無料ですか？
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            はい。ベータ期間中に確定した最初の5件は<b>$0</b>です。カードもクーポンも不要で、何かを申請する必要もありません。
+            6件目以降は、Single Call が$6、Seoul Trip Pass が$15で、どちらもお店がOKした後だけの請求です。
+            予約が確定できなかった場合は、無料枠が残っていなくても$0です。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            韓国に着く前に予約できますか？
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            はい、それがこのサービスの中心です。韓国の電話番号が要らないので、待つ理由がありません。
+            日本から、人気店なら1〜2週間前を目安に送ってください。確定内容は出発前にメールで届きます。
+            今日ソウルに着く場合も、できるだけ早く送っていただければ、お店の営業時間内に電話します。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            韓国の電話番号やNAVERのアカウントは必要ですか？
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            いいえ。韓国の番号も、NAVER・カカオのアカウントも、<b>本人認証（본인인증）</b>も要りません。
+            こちらが韓国の回線から電話し、いただいた名前で予約します。必要なのはメールアドレスだけです。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            お店に断られたらどうなりますか？
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            料金は$0です。第2希望の日時を提案し、それも埋まっていれば、お店が何と言ったかをメールでお送りし、
+            近くの代替店も提案します。$6は実際に確定した予約にだけかかります。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            やり取りは何語になりますか？
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            申し込みは日本語で書いていただけます（英語でも大丈夫です）。電話はエージェントが自然な韓国語で行い、
+            お店の質問にも対応します。確定内容は、日時・住所・当日お店で伝えることをメールでお送りします。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            レストランの代金はそちらに払うのですか？
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            いいえ。お食事や施術の代金は、どこでも同じようにお店に直接お支払いください。
+            $6は電話と予約の代金で、食事・カット・施術の代金ではありません。お店での支払いから手数料をいただくこともありません。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            どのくらいで返事が来ますか？
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            ほとんどは韓国の営業時間内に電話し、24時間以内にご連絡します。多くの場合は当日中です。
+            今夜の予約でしたら早めに送ってください。小さなお店は埋まりやすく、昼と夜の間で閉める店も多いです。
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            韓国ならどこでも予約できますか？
+            <span class="faq-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            いいえ、できないことは先に正直に伝えます。レストラン、個人の美容室、ネイル・まつげサロン、
+            クリニック・韓医院は対象です。韓国口座への振込で予約金が必要な店、CatchTable・NAVERだけで予約する店、
+            チケットが必要なイベントは今は対象外です。対応できないリクエストは、料金が発生する前にそうお伝えします。
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FINAL ============================ -->
+  <section class="final section-dark">
+    <div class="wrap final-inner">
+      <h2>韓国人の友達に<em>頼む</em>のは、もう終わりに。</h2>
+      <p>リンクを送ってください。電話はこちらがします。確定内容はメールで届きます。</p>
+      <a class="btn btn-light" href="#request">
+        予約を申し込む
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="final-note">最初の5件は無料 · お店が確定した後だけ$6</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+              <path d="M17.4 6.6a7.7 7.7 0 0 1 0 10.8M6.6 17.4a7.7 7.7 0 0 1 0-10.8"/>
+            </svg>
+          </span>
+          RingSeoul
+        </a>
+        <p class="footer-tag">旅行者のための韓国電話予約。リンクを送るだけ、電話はこちらがします。</p>
+      </div>
+      <nav class="footer-links" aria-label="フッター">
+        <a href="#before-you-land">到着前に</a>
+        <a href="#how">仕組み</a>
+        <a href="#coverage">対象</a>
+        <a href="#pricing">料金</a>
+        <a href="#faq">よくある質問</a>
+        <a href="#request">予約を申し込む</a>
+        <a href="../" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p class="copy">© 2026 RingSeoul · アーリーアクセス・ベータ、ソウル。</p>
+      <p>ご質問や申し込み内容の変更は、<a href="#request">申し込みフォーム</a>の備考にリクエストID（RS-…）を添えてお送りください。</p>
+      <p>表示価格はUSDです。ベータ期間中に確定した最初の5件は無料、以降はメールで支払いをご案内し、お店の確定後にのみ請求します。</p>
+      <p>RingSeoul は独立したサービスで、NAVER、カカオ、CatchTable、およびこのページに掲載された店舗とは提携していません。</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a href="#request">
+    <span>
+      <b>予約を申し込む</b>
+      <small>最初の5件無料 · 予約できなければ$0</small>
+    </span>
+    <span class="arrow" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </span>
+  </a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'ringseoul.requests.v1';
+
+  /* ---------- header state ---------- */
+  var header = document.querySelector('.site-header');
+  function onScroll() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 6);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- mobile sticky CTA ---------- */
+  var body = document.body;
+  var requestSection = document.getElementById('request');
+  var formInView = false;
+  if ('IntersectionObserver' in window && requestSection) {
+    var formIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { formInView = entry.isIntersecting; });
+      syncCta();
+    }, { threshold: 0.08 });
+    formIO.observe(requestSection);
+  }
+  function syncCta() {
+    var nearTop = window.scrollY < 420;
+    body.classList.toggle('show-mobile-cta', !nearTop && !formInView);
+  }
+  window.addEventListener('scroll', syncCta, { passive: true });
+  syncCta();
+
+  /* ---------- dates ---------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  var todayISO = isoDate(new Date());
+  var dateInputs = document.querySelectorAll('input[type="date"]');
+  Array.prototype.forEach.call(dateInputs, function (input) {
+    input.min = todayISO;
+  });
+  var date1 = document.getElementById('date1');
+  if (date1 && !date1.value) date1.value = todayISO;
+
+  /* ---------- form ---------- */
+  var form = document.getElementById('booking-form');
+  var card = document.getElementById('form-card');
+  var date2 = document.getElementById('date2');
+  var time2 = document.getElementById('time2');
+
+  function clearSecondValidity() {
+    if (!date2 || !time2) return;
+    date2.setCustomValidity('');
+    time2.setCustomValidity('');
+  }
+  function syncSecondChoice() {
+    if (!date2 || !time2) return;
+    clearSecondValidity();
+    var hasDate = date2.value !== '';
+    var hasTime = time2.value !== '';
+    if (hasDate !== hasTime) {
+      var msg = '第2希望は日付と時刻の両方を入れてください（使わない場合は両方空のまま）。';
+      date2.setCustomValidity(msg);
+      time2.setCustomValidity(msg);
+    }
+  }
+  if (date2) date2.addEventListener('change', syncSecondChoice);
+  if (date2) date2.addEventListener('input', syncSecondChoice);
+  if (time2) time2.addEventListener('change', syncSecondChoice);
+  if (time2) time2.addEventListener('input', syncSecondChoice);
+
+  function formatDate(value) {
+    if (!value) return '';
+    var parts = value.split('-');
+    if (parts.length !== 3) return value;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (isNaN(d.getTime())) return value;
+    try {
+      return d.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' });
+    } catch (e) {
+      return value;
+    }
+  }
+  function formatTime(value) {
+    if (!value) return '';
+    var parts = value.split(':');
+    if (parts.length < 2) return value;
+    /* the Japanese page uses the 24-hour clock: 20:00 */
+    return parts[0] + ':' + parts[1];
+  }
+  function newRequestId() {
+    var d = new Date();
+    var stamp = String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate());
+    var rand = Math.random().toString(36).slice(2, 5).toUpperCase();
+    return 'RS-' + stamp + '-' + rand;
+  }
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function saveRequest(record) {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) list = [];
+      list.push(record);
+      if (list.length > 30) list = list.slice(list.length - 30);
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {
+      /* storage can be unavailable (private mode); the request still completes in-session */
+    }
+  }
+
+  /* The string after /ajax/ is a FormSubmit alias: it forwards to the inbox without
+     putting the personal address in this public page source. */
+  var SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/1852e961b1c84e4387176552bbb8e5b3';
+
+  /* Where the visitor came from (Reddit, TikTok, Instagram…), if the link carried UTM tags. */
+  function utmValue(name) {
+    try {
+      var match = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search || '');
+      if (!match) return '';
+      return decodeURIComponent(match[1].replace(/\+/g, ' ')).slice(0, 60);
+    } catch (e) {
+      return '';
+    }
+  }
+  function utmTag() {
+    var bits = [];
+    var source = utmValue('utm_source');
+    var medium = utmValue('utm_medium');
+    var campaign = utmValue('utm_campaign');
+    if (source) bits.push('source=' + source);
+    if (medium) bits.push('medium=' + medium);
+    if (campaign) bits.push('campaign=' + campaign);
+    return bits.join(' · ');
+  }
+  var BTN_IDLE = 'この内容で申し込む';
+  var submitBtn = document.getElementById('submit-btn');
+  var submitLabel = document.getElementById('submit-label');
+  var formError = document.getElementById('form-error');
+  var isSubmitting = false;
+
+  function setSubmitting(on) {
+    isSubmitting = on;
+    if (submitBtn) {
+      if (on) {
+        submitBtn.setAttribute('disabled', 'disabled');
+      } else {
+        submitBtn.removeAttribute('disabled');
+      }
+      submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+    }
+    if (submitLabel) submitLabel.textContent = on ? '送信中…' : BTN_IDLE;
+    if (on && formError) formError.hidden = true;
+  }
+
+  function clearError() {
+    if (!formError) return;
+    formError.hidden = true;
+    formError.textContent = '';
+  }
+
+  function showError(text, id) {
+    if (!formError) {
+      window.alert(text + (id ? ' リクエストIDは ' + id + '.' : ''));
+      return;
+    }
+    formError.hidden = false;
+    formError.textContent = '';
+    formError.appendChild(document.createTextNode(text));
+    if (id) {
+      formError.appendChild(document.createTextNode(' リクエストIDは '));
+      var code = document.createElement('strong');
+      code.textContent = id;
+      formError.appendChild(code);
+      formError.appendChild(document.createTextNode(' です。お問い合わせの際にお伝えください。'));
+    }
+  }
+
+  function showSuccess(record, first, second) {
+    setText('s-id', record.id);
+    setText('s-shop', record.shop);
+    setText('s-sector', record.sector);
+    setText('s-first', first);
+    setText('s-email', record.email);
+    setText('s-name', record.name);
+    setText('s-party', record.party + '名');
+
+    var secondRow = document.getElementById('s-second-row');
+    if (second) {
+      setText('s-second', second);
+      if (secondRow) secondRow.hidden = false;
+    } else if (secondRow) {
+      secondRow.hidden = true;
+    }
+
+    card.classList.add('is-success');
+    syncCta();
+
+    var title = document.getElementById('success-title');
+    var targetTop = card.getBoundingClientRect().top + window.pageYOffset - 88;
+    try {
+      window.scrollTo({ top: targetTop, behavior: reduceMotion ? 'auto' : 'smooth' });
+    } catch (e) {
+      window.scrollTo(0, targetTop);
+    }
+    if (title && typeof title.focus === 'function') {
+      setTimeout(function () { title.focus({ preventScroll: true }); }, 260);
+    }
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (isSubmitting) return;
+      syncSecondChoice();
+
+      if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+        if (typeof form.reportValidity === 'function') form.reportValidity();
+        return;
+      }
+
+      clearError();
+
+      var sectorInput = form.querySelector('input[name="sector"]:checked');
+      var sectorLabel = sectorInput ? (sectorInput.getAttribute('data-label') || sectorInput.value) : '未指定';
+      var shop = document.getElementById('shop').value.trim();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var party = document.getElementById('party').value;
+      var notes = document.getElementById('notes').value.trim();
+      var pay6Input = form.querySelector('input[name="pay6"]:checked');
+      var pay6 = pay6Input ? pay6Input.value : '';
+      var handle = document.getElementById('contact_handle').value.trim();
+      var sourceUtm = utmTag();
+      var first = formatDate(date1.value) + ' · ' + formatTime(document.getElementById('time1').value);
+      var second = (date2.value && time2.value) ? (formatDate(date2.value) + ' · ' + formatTime(time2.value)) : '';
+      var id = newRequestId();
+      var createdAt = new Date().toISOString();
+
+      var record = {
+        id: id,
+        createdAt: createdAt,
+        sector: sectorLabel,
+        shop: shop,
+        date1: date1.value,
+        time1: document.getElementById('time1').value,
+        date2: date2.value,
+        time2: time2.value,
+        party: Number(party) || null,
+        name: name,
+        email: email,
+        notes: notes,
+        pay6: pay6,
+        contactHandle: handle,
+        sourceUtm: sourceUtm
+      };
+
+      /* keep a local copy first, so a failed network call never loses the request */
+      saveRequest(record);
+
+      var payload = {
+        _subject: '[JA] RingSeoul request ' + id + ' — ' + sectorLabel + ' · ' + shop.slice(0, 70),
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: email,
+        request_id: id,
+        page_lang: 'ja',
+        sector: sectorLabel,
+        shop: shop,
+        first_choice: first || '—',
+        second_choice: second || '—',
+        party: party,
+        name: name,
+        email: email,
+        notes: notes || '—',
+        pay6: pay6 || '未回答',
+        contact_handle: handle || '—',
+        source_utm: sourceUtm || 'direct',
+        submitted_at: createdAt,
+        from_page: window.location.href
+      };
+
+      setSubmitting(true);
+
+      /* FormSubmit's relay can take a while (we have seen 40-90s), so give it room: a short
+         abort made a request that was still on its way look like a failure. */
+      var settled = false;
+      var controller = null;
+      var timer = null;
+      var slowTimer = setTimeout(function () {
+        if (!settled && submitLabel) submitLabel.textContent = '送信中です — 1分ほどかかることがあります';
+      }, 12000);
+
+      function stopTimers() {
+        if (timer) clearTimeout(timer);
+        if (slowTimer) clearTimeout(slowTimer);
+      }
+
+      function showFailure(text) {
+        if (settled) return;
+        settled = true;
+        stopTimers();
+        setSubmitting(false);
+        showError(text, record.id);
+        if (formError && typeof formError.scrollIntoView === 'function') {
+          try { formError.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (e) {}
+        }
+      }
+
+      function deliver(attempt) {
+        var body = {};
+        for (var key in payload) {
+          if (Object.prototype.hasOwnProperty.call(payload, key)) body[key] = payload[key];
+        }
+        if (attempt > 1) body.attempt = String(attempt);
+
+        controller = (typeof window.AbortController === 'function') ? new window.AbortController() : null;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (settled) return;
+          try { if (controller) controller.abort(); } catch (e) {}
+        }, 90000);
+
+        var requestOptions = {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(body),
+          /* let the request finish even if the visitor leaves the page */
+          keepalive: true
+        };
+        if (controller) requestOptions.signal = controller.signal;
+
+        window.fetch(SUBMIT_ENDPOINT, requestOptions)
+          .then(function (response) {
+            return response.text().then(function (raw) {
+              var data = null;
+              try { data = JSON.parse(raw); } catch (e) { data = null; }
+              return { ok: response.ok, status: response.status, data: data, raw: raw || '' };
+            });
+          })
+          .then(function (result) {
+            if (settled) return;
+            var data = result.data || {};
+            var flag = data.success;
+            var delivered = result.ok && (flag === true || flag === 'true' || flag === 1 || flag === '1');
+            if (delivered) {
+              settled = true;
+              stopTimers();
+              setSubmitting(false);
+              showSuccess(record, first, second);
+              return;
+            }
+            if (attempt === 1) { retryOnce(); return; }
+            var msg = (typeof data.message === 'string' ? data.message : '') + ' ' + result.raw;
+            showFailure(/activat/i.test(msg)
+              ? 'いま予約デスクが受け取れませんでした。料金は発生していません。数分後にもう一度お送りください。'
+              : '送信できませんでした。料金は発生していません。通信状況を確認して、もう一度お試しください。');
+          })
+          .catch(function () {
+            if (settled) return;
+            var timedOut = !!(controller && controller.signal && controller.signal.aborted);
+            if (timedOut) {
+              showFailure('通常より時間がかかっています。リクエストが予約デスクに届いている可能性があります。数分おいてから、もう一度お送りください。');
+              return;
+            }
+            if (attempt === 1) { retryOnce(); return; }
+            showFailure('送信できませんでした。料金は発生していません。通信状況を確認して、もう一度お試しください。');
+          });
+      }
+
+      /* one quiet second try: the relay occasionally answers with a transient server error */
+      function retryOnce() {
+        if (submitLabel) submitLabel.textContent = '予約デスクに接続しています…';
+        setTimeout(function () { if (!settled) deliver(2); }, 2500);
+      }
+
+      if (typeof window.fetch !== 'function') {
+        showFailure('このブラウザからは送信できませんでした。別のブラウザでお試しください。');
+        return;
+      }
+
+      deliver(1);
+    });
+
+    var again = document.getElementById('again');
+    if (again) {
+      again.addEventListener('click', function () {
+        card.classList.remove('is-success');
+        clearError();
+        form.reset();
+        date1.value = todayISO;
+        clearSecondValidity();
+        syncCta();
+        var targetTop = card.getBoundingClientRect().top + window.pageYOffset - 88;
+        try {
+          window.scrollTo({ top: targetTop, behavior: reduceMotion ? 'auto' : 'smooth' });
+        } catch (e) {
+          window.scrollTo(0, targetTop);
+        }
+        setTimeout(function () {
+          var firstField = document.getElementById('shop');
+          if (firstField) firstField.focus({ preventScroll: true });
+        }, 260);
+      });
+    }
+  }
+})();
+</script>
+
+<!-- Visitor stats: privacy-friendly GoatCounter. Live dashboard: https://ringseoul.goatcounter.com -->
+<script data-goatcounter="https://ringseoul.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
