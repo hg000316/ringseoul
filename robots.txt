@@ -1,0 +1,7 @@
+# RingSeoul — https://hg000316.github.io/ringseoul/
+# Everything here is public and meant to be indexed.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://hg000316.github.io/ringseoul/sitemap.xml

@@ -13,6 +13,20 @@ The site is static files at the repository root: `index.html` (English) and `ja/
 
 GitHub Pages serves the **`gh-pages`** branch (root folder). To update the live site, commit the change on `gh-pages` (or update `main` and push it to `gh-pages` as well); a push to `gh-pages` rebuilds the site within a minute or two.
 
+## Guides (`/guides/`)
+
+Six static pages answer specific search questions — restaurants that only take phone calls, CatchTable
+without a Korean number, calling Korea from abroad, hair salons, clinics, and a Japanese edition at
+`/ja/guides/kankoku-restaurant-yoyaku-denwa/`. They share `guides/guide.css` and the landing page's
+colours and type. Each page carries `canonical`, `hreflang`, FAQ JSON-LD, and one CTA whose UTM
+(`utm_source=seo&utm_medium=guide&utm_campaign=guide-*`) is read by the landing form and forwarded as
+`source_utm`.
+
+`/sitemap.xml` and `/robots.txt` at the repository root list every page. Add a new guide to both the
+sitemap and `guides/index.html` when you publish one, and re-check the dates on the pages whose facts
+change (CatchTable, Naver booking rules, opening hours) — a stale "last checked" line costs more than
+no page at all.
+
 ## Japanese page
 
 `ja/index.html` is the Japanese landing page, served at
