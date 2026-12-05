@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://hg000316.github.io/ringseoul/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hg000316.github.io/ringseoul/"/>
@@ -13,7 +13,7 @@
 
   <url>
     <loc>https://hg000316.github.io/ringseoul/ja/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/"/>
@@ -22,7 +22,7 @@
 
   <url>
     <loc>https://hg000316.github.io/ringseoul/guides/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -52,9 +52,11 @@
 
   <url>
     <loc>https://hg000316.github.io/ringseoul/guides/how-to-book-a-hair-salon-in-seoul-as-a-foreigner/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hg000316.github.io/ringseoul/guides/how-to-book-a-hair-salon-in-seoul-as-a-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/guides/kankoku-biyoushitsu-yoyaku/"/>
   </url>
 
   <url>
@@ -65,12 +67,28 @@
   </url>
 
   <url>
+    <loc>https://hg000316.github.io/ringseoul/ja/guides/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://hg000316.github.io/ringseoul/ja/guides/kankoku-restaurant-yoyaku-denwa/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/guides/kankoku-restaurant-yoyaku-denwa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hg000316.github.io/ringseoul/guides/korean-restaurant-reservation-without-korean-phone-number/"/>
+  </url>
+
+  <url>
+    <loc>https://hg000316.github.io/ringseoul/ja/guides/kankoku-biyoushitsu-yoyaku/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/guides/kankoku-biyoushitsu-yoyaku/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hg000316.github.io/ringseoul/guides/how-to-book-a-hair-salon-in-seoul-as-a-foreigner/"/>
   </url>
 
 </urlset>
