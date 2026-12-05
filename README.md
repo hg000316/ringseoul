@@ -15,14 +15,30 @@ GitHub Pages serves the **`gh-pages`** branch (root folder). To update the live 
 
 ## Guides (`/guides/`)
 
-Six static pages answer specific search questions — restaurants that only take phone calls, CatchTable
-without a Korean number, calling Korea from abroad, hair salons, clinics, and a Japanese edition at
-`/ja/guides/kankoku-restaurant-yoyaku-denwa/`. They share `guides/guide.css` and the landing page's
-colours and type. Each page carries `canonical`, `hreflang`, FAQ JSON-LD, and one CTA whose UTM
+Seven static pages answer specific search questions — restaurants that only take phone calls, CatchTable
+without a Korean number, calling Korea from abroad, hair salons, clinics, and two Japanese editions at
+`/ja/guides/` (restaurants and hair salons). They share `guides/guide.css` and the landing page's
+colours and type. The two sides are linked with `hreflang` pairs (restaurant en<->ja, salon en<->ja). Each page carries `canonical`, `hreflang`, FAQ JSON-LD, and one CTA whose UTM
 (`utm_source=seo&utm_medium=guide&utm_campaign=guide-*`) is read by the landing form and forwarded as
 `source_utm`.
 
-`/sitemap.xml` and `/robots.txt` at the repository root list every page. Add a new guide to both the
+`/sitemap.xml` and `/robots.txt` at the repository root list every page.
+
+## Telling search engines about a change (IndexNow)
+
+Google needs Search Console for that, but Bing, Yandex, Seznam and Naver accept a push with no account.
+The key file is `8dd84bb1ffeccea03b7465a0db5f3402.txt` at the site root. After deploying, POST the changed
+URLs:
+
+```
+curl -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' \
+  -d '{"host":"hg000316.github.io","key":"8dd84bb1ffeccea03b7465a0db5f3402",
+       "keyLocation":"https://hg000316.github.io/ringseoul/8dd84bb1ffeccea03b7465a0db5f3402.txt",
+       "urlList":["https://hg000316.github.io/ringseoul/..."]}'
+```
+
+202 means received with the key still being verified; 200 means accepted. Naver has its own endpoint
+(`https://searchadvisor.naver.com/indexnow`) that can be hit with the same body. Add a new guide to both the
 sitemap and `guides/index.html` when you publish one, and re-check the dates on the pages whose facts
 change (CatchTable, Naver booking rules, opening hours) — a stale "last checked" line costs more than
 no page at all.
