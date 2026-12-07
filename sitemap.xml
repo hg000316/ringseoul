@@ -22,7 +22,7 @@
 
   <url>
     <loc>https://hg000316.github.io/ringseoul/guides/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -70,7 +70,7 @@
 
   <url>
     <loc>https://hg000316.github.io/ringseoul/ja/guides/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -99,6 +99,14 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/guides/kankoku-hifuka-yoyaku/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hg000316.github.io/ringseoul/guides/seoul-clinic-appointment-english-phone-call/"/>
+  </url>
+
+  <url>
+    <loc>https://hg000316.github.io/ringseoul/ja/guides/kankoku-headspa-yoyaku/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/guides/kankoku-headspa-yoyaku/"/>
   </url>
 
 </urlset>
