@@ -10,6 +10,14 @@
 <meta property="og:title" content="RingSeoul — Korean phone booking, done for you">
 <meta property="og:description" content="A 24/7 AI booking agent that phones local Korean shops in natural Korean and books in your name. $6 per confirmed booking, and the first 5 during the beta are free — no deposit.">
 <meta property="og:site_name" content="RingSeoul">
+<meta property="og:image" content="https://hg000316.github.io/ringseoul/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RingSeoul - book Korean restaurants, salons and clinics before you land">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RingSeoul — Korean phone booking, done for you">
+<meta name="twitter:description" content="A 24/7 AI booking agent that phones local Korean shops in natural Korean and books in your name. First 5 beta bookings are free, then $6 per confirmed booking.">
+<meta name="twitter:image" content="https://hg000316.github.io/ringseoul/assets/og-image.png">
 <link rel="canonical" href="https://hg000316.github.io/ringseoul/">
 <link rel="alternate" hreflang="en" href="https://hg000316.github.io/ringseoul/">
 <link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/">
@@ -602,6 +610,52 @@ html.js .reveal.d3{transition-delay:.21s}
   .plan-price .amount{font-size:2.7rem}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://hg000316.github.io/ringseoul/#website",
+      "url": "https://hg000316.github.io/ringseoul/",
+      "name": "RingSeoul",
+      "description": "Phone booking in Korea, done for you: local restaurants, hair salons, nail studios and clinics called in Korean and booked in your name.",
+      "inLanguage": ["en", "ja"]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://hg000316.github.io/ringseoul/#organization",
+      "name": "RingSeoul",
+      "url": "https://hg000316.github.io/ringseoul/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hg000316.github.io/ringseoul/assets/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": ["https://github.com/hg000316/ringseoul"]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://hg000316.github.io/ringseoul/#service",
+      "name": "RingSeoul phone booking",
+      "serviceType": "Phone booking assistance for restaurants, hair salons, nail studios and clinics in South Korea",
+      "provider": { "@id": "https://hg000316.github.io/ringseoul/#organization" },
+      "areaServed": { "@type": "Country", "name": "South Korea" },
+      "availableLanguage": ["English", "Japanese"],
+      "url": "https://hg000316.github.io/ringseoul/",
+      "description": "A Korean-speaking agent phones the shop you choose, books under your name, and emails you the result. No Korean phone number needed. The first 5 confirmed beta bookings are free.",
+      "offers": {
+        "@type": "Offer",
+        "price": "6.00",
+        "priceCurrency": "USD",
+        "description": "Per confirmed booking. No charge if the booking does not happen.",
+        "url": "https://hg000316.github.io/ringseoul/#request"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
