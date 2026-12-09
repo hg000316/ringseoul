@@ -22,7 +22,7 @@
 
   <url>
     <loc>https://hg000316.github.io/ringseoul/guides/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -70,11 +70,18 @@
 
   <url>
     <loc>https://hg000316.github.io/ringseoul/guides/seoul-head-spa-booking/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://hg000316.github.io/ringseoul/guides/seoul-head-spa-booking/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/guides/kankoku-headspa-yoyaku/"/>
+  </url>
+
+  <url>
+    <loc>https://hg000316.github.io/ringseoul/guides/seoul-nail-salon-booking/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <url>
@@ -112,7 +119,7 @@
 
   <url>
     <loc>https://hg000316.github.io/ringseoul/ja/guides/kankoku-headspa-yoyaku/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://hg000316.github.io/ringseoul/ja/guides/kankoku-headspa-yoyaku/"/>
