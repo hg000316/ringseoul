@@ -15,10 +15,10 @@ GitHub Pages serves the **`gh-pages`** branch (root folder). To update the live 
 
 ## Guides (`/guides/`)
 
-Ten static pages answer specific search questions — restaurants that only take phone calls, CatchTable
-without a Korean number, calling Korea from abroad, hair salons, clinics, head spas, and four Japanese editions at
-`/ja/guides/` (restaurants, hair salons, clinics, head spas). They share `guides/guide.css` and the landing page's
-colours and type. The two sides are linked with `hreflang` pairs (restaurant en<->ja, salon en<->ja, clinic en<->ja, head spa en<->ja). Each page carries `canonical`, `hreflang`, FAQ JSON-LD, and one CTA whose UTM
+Eleven static pages answer specific search questions — restaurants that only take phone calls, CatchTable
+without a Korean number, calling Korea from abroad, hair salons, clinics, head spas, nail salons, and five Japanese editions at
+`/ja/guides/` (restaurants, hair salons, clinics, head spas, nail salons). They share `guides/guide.css` and the landing page's
+colours and type. The two sides are linked with `hreflang` pairs (restaurant en<->ja, salon en<->ja, clinic en<->ja, head spa en<->ja, nail en<->ja). Each page carries `canonical`, `hreflang`, FAQ JSON-LD, and one CTA whose UTM
 (`utm_source=seo&utm_medium=guide&utm_campaign=guide-*`) is read by the landing form and forwarded as
 `source_utm`.
 
